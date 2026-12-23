@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "NormalizedBoundingBox": {
+      "properties": {
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "NormalizedBoundingBox",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "evidence_id": {
+      "maxLength": 128,
+      "minLength": 3,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "dataset_version": {
+      "default": "1.0.0",
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "page_number": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Page Number",
+      "type": "integer"
+    },
+    "field_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Field Id"
+    },
+    "raw_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Text"
+    },
+    "source_image_checksum": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Source Image Checksum",
+      "type": "string"
+    },
+    "bounding_box": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NormalizedBoundingBox"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "coordinate_system": {
+      "default": "unavailable",
+      "enum": [
+        "normalized_top_left_0_1",
+        "unavailable"
+      ],
+      "title": "Coordinate System",
+      "type": "string"
+    },
+    "extraction_method": {
+      "default": "manual_or_manifest_metadata",
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "verification_status": {
+      "default": "REQUIRES_REVIEW",
+      "enum": [
+        "UNANNOTATED",
+        "MACHINE_PROPOSED",
+        "REQUIRES_REVIEW",
+        "HUMAN_VERIFIED",
+        "REJECTED",
+        "AMBIGUOUS"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "case_id",
+    "document_id",
+    "source_image_checksum"
+  ],
+  "title": "EvidenceReference",
+  "type": "object"
+}
