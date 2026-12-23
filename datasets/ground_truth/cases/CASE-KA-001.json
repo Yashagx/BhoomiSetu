@@ -1,0 +1,66 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "case_id": "CASE-KA-001",
+  "state": "Karnataka",
+  "document_ids": [
+    "DOC-KA-001",
+    "DOC-KA-002",
+    "DOC-KA-003",
+    "DOC-KA-004",
+    "DOC-KA-005"
+  ],
+  "expected_entities": [
+    {
+      "entity_id": "ENT-CASE-KA-001-LOC",
+      "case_id": "CASE-KA-001",
+      "entity_type": "land_parcel",
+      "canonical_label": "Avathi, Bengaluru Rural, Karnataka",
+      "raw_mentions": [
+        "Avathi"
+      ],
+      "document_ids": [
+        "DOC-KA-001",
+        "DOC-KA-002",
+        "DOC-KA-003",
+        "DOC-KA-004",
+        "DOC-KA-005"
+      ],
+      "verification_status": "REQUIRES_REVIEW",
+      "notes": "Seed entity placeholder pending direct human transcription review."
+    }
+  ],
+  "expected_document_links": [
+    {
+      "from_doc": "DOC-KA-001",
+      "to_doc": "DOC-KA-002",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-KA-001",
+      "to_doc": "DOC-KA-003",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-KA-001",
+      "to_doc": "DOC-KA-004",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-KA-001",
+      "to_doc": "DOC-KA-005",
+      "relation": "same_case_dossier"
+    }
+  ],
+  "candidate_discrepancy_ids": [
+    "DISC-KA-001",
+    "DISC-KA-002"
+  ],
+  "confirmed_discrepancy_ids": [],
+  "expected_review_actions": [
+    "Human reviewer verification of all raw Indic/English fields and candidate discrepancies."
+  ],
+  "verification_status": "REQUIRES_REVIEW",
+  "updated_at_utc": "2026-12-22T18:21:36.084125Z",
+  "notes": "Isolated ground-truth scaffold. ZERO confirmed/HUMAN_VERIFIED labels claimed."
+}

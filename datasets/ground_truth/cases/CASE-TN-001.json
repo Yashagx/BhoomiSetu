@@ -1,0 +1,66 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "case_id": "CASE-TN-001",
+  "state": "Tamil Nadu",
+  "document_ids": [
+    "DOC-TN-001",
+    "DOC-TN-002",
+    "DOC-TN-003",
+    "DOC-TN-004",
+    "DOC-TN-005"
+  ],
+  "expected_entities": [
+    {
+      "entity_id": "ENT-CASE-TN-001-LOC",
+      "case_id": "CASE-TN-001",
+      "entity_type": "land_parcel",
+      "canonical_label": "Perungalathur, Chengalpattu, Tamil Nadu",
+      "raw_mentions": [
+        "Perungalathur"
+      ],
+      "document_ids": [
+        "DOC-TN-001",
+        "DOC-TN-002",
+        "DOC-TN-003",
+        "DOC-TN-004",
+        "DOC-TN-005"
+      ],
+      "verification_status": "REQUIRES_REVIEW",
+      "notes": "Seed entity placeholder pending direct human transcription review."
+    }
+  ],
+  "expected_document_links": [
+    {
+      "from_doc": "DOC-TN-001",
+      "to_doc": "DOC-TN-002",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-TN-001",
+      "to_doc": "DOC-TN-003",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-TN-001",
+      "to_doc": "DOC-TN-004",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-TN-001",
+      "to_doc": "DOC-TN-005",
+      "relation": "same_case_dossier"
+    }
+  ],
+  "candidate_discrepancy_ids": [
+    "DISC-TN-001",
+    "DISC-TN-002"
+  ],
+  "confirmed_discrepancy_ids": [],
+  "expected_review_actions": [
+    "Human reviewer verification of all raw Indic/English fields and candidate discrepancies."
+  ],
+  "verification_status": "REQUIRES_REVIEW",
+  "updated_at_utc": "2026-12-22T18:21:36.082375Z",
+  "notes": "Isolated ground-truth scaffold. ZERO confirmed/HUMAN_VERIFIED labels claimed."
+}

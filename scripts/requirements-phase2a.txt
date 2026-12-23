@@ -1,0 +1,3 @@
+# Local browser verification and PDF publication tools
+playwright>=1.66,<2
+Markdown>=3.11,<4

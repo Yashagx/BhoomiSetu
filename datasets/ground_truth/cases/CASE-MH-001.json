@@ -1,0 +1,66 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "case_id": "CASE-MH-001",
+  "state": "Maharashtra",
+  "document_ids": [
+    "DOC-MH-001",
+    "DOC-MH-002",
+    "DOC-MH-003",
+    "DOC-MH-004",
+    "DOC-MH-005"
+  ],
+  "expected_entities": [
+    {
+      "entity_id": "ENT-CASE-MH-001-LOC",
+      "case_id": "CASE-MH-001",
+      "entity_type": "land_parcel",
+      "canonical_label": "Aundh, Pune, Maharashtra",
+      "raw_mentions": [
+        "Aundh"
+      ],
+      "document_ids": [
+        "DOC-MH-001",
+        "DOC-MH-002",
+        "DOC-MH-003",
+        "DOC-MH-004",
+        "DOC-MH-005"
+      ],
+      "verification_status": "REQUIRES_REVIEW",
+      "notes": "Seed entity placeholder pending direct human transcription review."
+    }
+  ],
+  "expected_document_links": [
+    {
+      "from_doc": "DOC-MH-001",
+      "to_doc": "DOC-MH-002",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-MH-001",
+      "to_doc": "DOC-MH-003",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-MH-001",
+      "to_doc": "DOC-MH-004",
+      "relation": "same_case_dossier"
+    },
+    {
+      "from_doc": "DOC-MH-001",
+      "to_doc": "DOC-MH-005",
+      "relation": "same_case_dossier"
+    }
+  ],
+  "candidate_discrepancy_ids": [
+    "DISC-MH-001",
+    "DISC-MH-002"
+  ],
+  "confirmed_discrepancy_ids": [],
+  "expected_review_actions": [
+    "Human reviewer verification of all raw Indic/English fields and candidate discrepancies."
+  ],
+  "verification_status": "REQUIRES_REVIEW",
+  "updated_at_utc": "2026-12-22T18:21:36.085860Z",
+  "notes": "Isolated ground-truth scaffold. ZERO confirmed/HUMAN_VERIFIED labels claimed."
+}
