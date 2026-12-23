@@ -1,0 +1,490 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "taxonomy": {
+    "D01": "Owner name mismatch",
+    "D02": "Survey number mismatch",
+    "D03": "Subdivision mismatch",
+    "D04": "Land extent mismatch",
+    "D05": "Document reference mismatch",
+    "D06": "Date inconsistency",
+    "D07": "Unexplained ownership transition",
+    "D08": "Missing supporting document",
+    "D09": "Duplicate document",
+    "D10": "Jurisdiction mismatch",
+    "D11": "Cross-state reference anomaly",
+    "D12": "Mutation delay",
+    "D13": "Transaction chronology anomaly",
+    "D14": "Inconsistent land classification",
+    "D15": "Other evidence-supported discrepancy"
+  },
+  "candidates": [
+    {
+      "discrepancy_id": "DISC-TN-001",
+      "case_id": "CASE-TN-001",
+      "discrepancy_type": "D04",
+      "taxonomy_label": "Land extent mismatch",
+      "nature": "direct_contradiction",
+      "involved_document_ids": [
+        "DOC-TN-001",
+        "DOC-TN-002",
+        "DOC-TN-003"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "DOC-TN-001_002": "2.40 Acres",
+        "DOC-TN-003": "2.25 Acres",
+        "diff": "0.15 Acres"
+      },
+      "expected_relationship": "Patta/Sale Deed extent matches FMB survey extent.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-TN-001-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TN-001",
+          "document_id": "DOC-TN-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "R. Srinivasan recorded owner; notes sale deed to Arjun Raman pending mutation; extent 2.40 Acres",
+          "source_image_checksum": "409006b03c18d449ba19a422e7e7f12c2d7fdba950616c4e16042a1689f3f2f3",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-TN-003-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TN-001",
+          "document_id": "DOC-TN-003",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Measured extent 2.25 Acres (142/3B-1 1.10 + 142/3B-2 1.15); 0.15 Acre discrepancy vs 2.40 Acres",
+          "source_image_checksum": "47e1813702c09c9f4cf66fbb725038073453ba83499282a7a70f67fac315ed80",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Manifest notes report 2.40 Acres vs 2.25 Acres measured extent in FMB.",
+      "severity_annotation": "high",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Human surveyor re-verification of FMB subdivision measurements."
+    },
+    {
+      "discrepancy_id": "DISC-TN-002",
+      "case_id": "CASE-TN-001",
+      "discrepancy_type": "D12",
+      "taxonomy_label": "Mutation delay",
+      "nature": "potential_inconsistency",
+      "involved_document_ids": [
+        "DOC-TN-001",
+        "DOC-TN-002",
+        "DOC-TN-004"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "recorded_owner": "R. Srinivasan",
+        "purchaser": "Arjun Raman",
+        "status": "PENDING"
+      },
+      "expected_relationship": "Mutation updates revenue record after sale deed execution.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-TN-001-DISC2",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TN-001",
+          "document_id": "DOC-TN-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "R. Srinivasan recorded owner; notes sale deed to Arjun Raman pending mutation; extent 2.40 Acres",
+          "source_image_checksum": "409006b03c18d449ba19a422e7e7f12c2d7fdba950616c4e16042a1689f3f2f3",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-TN-004-DISC2",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TN-001",
+          "document_id": "DOC-TN-004",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Application MUT-TN-2026-00918 (15.10.2026); PENDING VERIFICATION due to 0.15 Acre discrepancy and boundary objection",
+          "source_image_checksum": "6b412535fd7aefe19c97435f80d49f35a22e243e9d86ea125b88ab19d9b0198b",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Mutation application MUT-TN-2026-00918 remains pending; delay alone does not imply wrongdoing.",
+      "severity_annotation": "medium",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": "Pending mutation can be legitimate during ongoing dispute resolution.",
+      "recommended_review_action": "Review mutation office docket status alongside dispute notice TN-LIT-2026-00128."
+    },
+    {
+      "discrepancy_id": "DISC-KA-001",
+      "case_id": "CASE-KA-001",
+      "discrepancy_type": "D04",
+      "taxonomy_label": "Land extent mismatch",
+      "nature": "direct_contradiction",
+      "involved_document_ids": [
+        "DOC-KA-001",
+        "DOC-KA-002",
+        "DOC-KA-004",
+        "DOC-KA-005"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "DOC-KA-001": "223.00 sq.m.",
+        "DOC-KA-002_004_005": "215.00 sq.m.",
+        "diff": "8.00 sq.m."
+      },
+      "expected_relationship": "Converted RTC extent agrees with survey sketch and Form 9/11A.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-KA-001-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-KA-001",
+          "document_id": "DOC-KA-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Recorded owner Raghavendra Murthy; converted portion 223.00 sq.m.; notes sale deed to Ananya Rao pending mutation",
+          "source_image_checksum": "ae7fc0dfc5c43acecac325d13325c2fd2ec33ecffa3a0063dba7c21983858e7c",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-KA-002-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-KA-001",
+          "document_id": "DOC-KA-002",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Site No. 27 area 215.00 sq.m. (12.00m x 17.92m); notes 8.00 sq.m. discrepancy vs 223.00 sq.m. sale deed; local P1-P4 coords",
+          "source_image_checksum": "f2c45a1124aa0c58aa494119ff5893e36eebeaec12f99b658c0cd83b5d9fdc8c",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Manifest notes report 223.00 sq.m. vs 215.00 sq.m. (and differing dimension pairs).",
+      "severity_annotation": "medium",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Verify physical site sketch vs referenced Sale Deed (not included in KA set)."
+    },
+    {
+      "discrepancy_id": "DISC-KA-002",
+      "case_id": "CASE-KA-001",
+      "discrepancy_type": "D08",
+      "taxonomy_label": "Missing supporting document",
+      "nature": "missing_evidence",
+      "involved_document_ids": [
+        "DOC-KA-001"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "referenced_sale_deed": "Referenced in RTC",
+        "present_in_case": false
+      },
+      "expected_relationship": "Supporting sale deed present in dossier for transfer verification.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-KA-001-DISC2",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-KA-001",
+          "document_id": "DOC-KA-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Recorded owner Raghavendra Murthy; converted portion 223.00 sq.m.; notes sale deed to Ananya Rao pending mutation",
+          "source_image_checksum": "ae7fc0dfc5c43acecac325d13325c2fd2ec33ecffa3a0063dba7c21983858e7c",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "No standalone Sale Deed PNG exists inside the 5-document Karnataka set.",
+      "severity_annotation": "medium",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Request certified copy of referenced sale deed from registering authority."
+    },
+    {
+      "discrepancy_id": "DISC-MH-001",
+      "case_id": "CASE-MH-001",
+      "discrepancy_type": "D04",
+      "taxonomy_label": "Land extent mismatch",
+      "nature": "direct_contradiction",
+      "involved_document_ids": [
+        "DOC-MH-003",
+        "DOC-MH-005"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "DOC-MH-003": "1,020.00 sq.m.",
+        "DOC-MH-005": "1,120.00 sq.m.",
+        "diff": "100.00 sq.m."
+      },
+      "expected_relationship": "Property Card area matches registered Sale Deed area.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-MH-003-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-MH-001",
+          "document_id": "DOC-MH-003",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Area 1,020.00 sq.m. vs Sale Deed 1,120.00 sq.m. (100 sq.m. discrepancy); NOTE: contains cross-state ref typo TN-SD-2026-00481 / TN-MUT-2026-00918",
+          "source_image_checksum": "472def97dd751166cb0ecc0253f4d4f67350f193e272f2921c0e2e6964e1205d",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-MH-005-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-MH-001",
+          "document_id": "DOC-MH-005",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Seller Raghunath Vasant Patil to Purchaser Neha R. Deshmukh; 12.06.2026; Rs. 2,40,00,000; area 1,120.00 sq.m.",
+          "source_image_checksum": "10ec1aad5923f4f7e73742f8f27134d70fd75792ca6964404e29831b8dacc8da",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Manifest notes record 100.00 sq.m. difference between Property Card and Sale Deed.",
+      "severity_annotation": "high",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Compare municipal survey extract with Sale Deed schedule."
+    },
+    {
+      "discrepancy_id": "DISC-MH-002",
+      "case_id": "CASE-MH-001",
+      "discrepancy_type": "D11",
+      "taxonomy_label": "Cross-state reference anomaly",
+      "nature": "potential_inconsistency",
+      "involved_document_ids": [
+        "DOC-MH-003"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "observed_refs": "TN-SD-2026-00481 / TN-MUT-2026-00918",
+        "state": "Maharashtra"
+      },
+      "expected_relationship": "Maharashtra record should cite MH-prefixed identifiers.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-MH-003-DISC2",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-MH-001",
+          "document_id": "DOC-MH-003",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Area 1,020.00 sq.m. vs Sale Deed 1,120.00 sq.m. (100 sq.m. discrepancy); NOTE: contains cross-state ref typo TN-SD-2026-00481 / TN-MUT-2026-00918",
+          "source_image_checksum": "472def97dd751166cb0ecc0253f4d4f67350f193e272f2921c0e2e6964e1205d",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Synthetic generation quirk / cross-state reference anomaly observed in Property Card; do NOT label as fraud.",
+      "severity_annotation": "medium",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": "Observed synthetic specimen artifact preserved for robustness evaluation.",
+      "recommended_review_action": "Inspect original certified register to rule out clerical error or template leakage."
+    },
+    {
+      "discrepancy_id": "DISC-TG-001",
+      "case_id": "CASE-TG-001",
+      "discrepancy_type": "D04",
+      "taxonomy_label": "Land extent mismatch",
+      "nature": "direct_contradiction",
+      "involved_document_ids": [
+        "DOC-TG-001",
+        "DOC-TG-002",
+        "DOC-TG-003",
+        "DOC-TG-004"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "component_sum": "1.3400 + 1.1600 = 2.5000 Ac",
+        "passbook_sethwar_total": "3.1000 Ac",
+        "diff": "0.6000 Ac"
+      },
+      "expected_relationship": "Sum of listed survey extents equals stated total holding.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-TG-001-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TG-001",
+          "document_id": "DOC-TG-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Pattadar M. Bhythaiah; Sy 57/2AA (1.3400 Ac) + Sy 123 (1.1600 Ac) = 2.5000 Ac; flags 3.1000 Ac Passbook mismatch (0.6000 Ac)",
+          "source_image_checksum": "0ef0ab3e127b617c546e12051d1b6fc44f2d22f3ce39e46a05887e6e2df41d3f",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-TG-002-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TG-001",
+          "document_id": "DOC-TG-002",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Passbook T09120070148; lists Sy 57/2AA (1.3400) + Sy 123 (1.1600) but states Total Extent 3.1000 Acres (internal sum mismatch)",
+          "source_image_checksum": "6a7305eed5cc13ffc30ad650153ef5564644c5d5b314bcb312295bc5f1e8a9f3",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-TG-004-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-TG-001",
+          "document_id": "DOC-TG-004",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Handwritten-style archival specimen; lists Sy 57/2AA (1.3400), Sy 123 (1.1600), faint row 124 (0.20), Total 3.1000 Acres",
+          "source_image_checksum": "f61eb0294e0f6eab823b7990439c26084ee5c42d2fbf855dead6502e67fbc0f5",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Internal sum mismatch across ROR/Pahani (2.5000 Ac) vs Passbook/Sethwar (3.1000 Ac); Sethwar notes faint row 124 (0.20).",
+      "severity_annotation": "high",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Reconcile original Sethwar register row 124 and survey parcel totals."
+    },
+    {
+      "discrepancy_id": "DISC-WB-001",
+      "case_id": "CASE-WB-001",
+      "discrepancy_type": "D04",
+      "taxonomy_label": "Land extent mismatch",
+      "nature": "direct_contradiction",
+      "involved_document_ids": [
+        "DOC-WB-001",
+        "DOC-WB-002",
+        "DOC-WB-003",
+        "DOC-WB-004"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "DOC-WB-001_002_004": "0.120 Acre",
+        "DOC-WB-003": "0.150 Acre",
+        "diff": "0.030 Acre"
+      },
+      "expected_relationship": "Khatian, Certified Copy, Khajna receipt, and Sale Deed extents agree.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-WB-001-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-WB-001",
+          "document_id": "DOC-WB-001",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Raiyat Animesh Ghosh; LR Khatian 318, LR Dag 1256, RS Dag 984; area 0.120 Acre; Bastu",
+          "source_image_checksum": "ce81e571d08817d33c6b5f5ed45067f9844bd4eab8c7b6e2fca9fb75890d9fe9",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        },
+        {
+          "evidence_id": "EV-DOC-WB-003-DISC1",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-WB-001",
+          "document_id": "DOC-WB-003",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Primarily Bengali body; Seller Animesh Ghosh to Buyer Suman Das; 12.06.2026; 0.150 Acre; NOTE: Clause 11 cites TG-* ref numbers",
+          "source_image_checksum": "1b89e972bdf063024be155f98590c850c4d040c007b3bb7a505e0deec0b831e5",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Manifest notes report 0.120 Acre in revenue records vs 0.150 Acre in Sale Deed.",
+      "severity_annotation": "high",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": null,
+      "recommended_review_action": "Verify Bengali Sale Deed schedule against BL&LRO Khatian extract."
+    },
+    {
+      "discrepancy_id": "DISC-WB-002",
+      "case_id": "CASE-WB-001",
+      "discrepancy_type": "D11",
+      "taxonomy_label": "Cross-state reference anomaly",
+      "nature": "potential_inconsistency",
+      "involved_document_ids": [
+        "DOC-WB-003"
+      ],
+      "involved_field_ids": [],
+      "observed_values": {
+        "observed_refs": "TG-SETH/PAH/MUT IDs cited in Clause 11",
+        "state": "West Bengal"
+      },
+      "expected_relationship": "West Bengal Sale Deed should reference WB identifiers only.",
+      "evidence_references": [
+        {
+          "evidence_id": "EV-DOC-WB-003-DISC2",
+          "dataset_version": "1.0.0",
+          "case_id": "CASE-WB-001",
+          "document_id": "DOC-WB-003",
+          "page_number": 1,
+          "field_id": null,
+          "raw_text": "Primarily Bengali body; Seller Animesh Ghosh to Buyer Suman Das; 12.06.2026; 0.150 Acre; NOTE: Clause 11 cites TG-* ref numbers",
+          "source_image_checksum": "1b89e972bdf063024be155f98590c850c4d040c007b3bb7a505e0deec0b831e5",
+          "bounding_box": null,
+          "coordinate_system": "unavailable",
+          "extraction_method": "phase0a_manifest_note_seed",
+          "confidence": null,
+          "verification_status": "REQUIRES_REVIEW"
+        }
+      ],
+      "explanation": "Synthetic cross-state reference anomaly observed in Clause 11; do NOT classify as fraud.",
+      "severity_annotation": "medium",
+      "verification_status": "REQUIRES_REVIEW",
+      "ambiguity_notes": "Observed synthetic specimen quirk preserved intentionally.",
+      "recommended_review_action": "Verify Clause 11 cross-references directly in original Bengali deed image."
+    }
+  ]
+}

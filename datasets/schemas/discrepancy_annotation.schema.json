@@ -1,0 +1,292 @@
+{
+  "$defs": {
+    "EvidenceReference": {
+      "properties": {
+        "evidence_id": {
+          "maxLength": 128,
+          "minLength": 3,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "default": "1.0.0",
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "field_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Id"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Text"
+        },
+        "source_image_checksum": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Source Image Checksum",
+          "type": "string"
+        },
+        "bounding_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coordinate_system": {
+          "default": "unavailable",
+          "enum": [
+            "normalized_top_left_0_1",
+            "unavailable"
+          ],
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "extraction_method": {
+          "default": "manual_or_manifest_metadata",
+          "title": "Extraction Method",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "verification_status": {
+          "default": "REQUIRES_REVIEW",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "case_id",
+        "document_id",
+        "source_image_checksum"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "NormalizedBoundingBox": {
+      "properties": {
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "NormalizedBoundingBox",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "discrepancy_id": {
+      "title": "Discrepancy Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "discrepancy_type": {
+      "enum": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "title": "Discrepancy Type",
+      "type": "string"
+    },
+    "taxonomy_label": {
+      "title": "Taxonomy Label",
+      "type": "string"
+    },
+    "nature": {
+      "enum": [
+        "direct_contradiction",
+        "potential_inconsistency",
+        "missing_evidence",
+        "ambiguous_interpretation",
+        "expected_legitimate_difference"
+      ],
+      "title": "Nature",
+      "type": "string"
+    },
+    "involved_document_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Involved Document Ids",
+      "type": "array"
+    },
+    "involved_field_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Involved Field Ids",
+      "type": "array"
+    },
+    "observed_values": {
+      "additionalProperties": true,
+      "title": "Observed Values",
+      "type": "object"
+    },
+    "expected_relationship": {
+      "title": "Expected Relationship",
+      "type": "string"
+    },
+    "evidence_references": {
+      "items": {
+        "$ref": "#/$defs/EvidenceReference"
+      },
+      "title": "Evidence References",
+      "type": "array"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "severity_annotation": {
+      "default": "medium",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "informational"
+      ],
+      "title": "Severity Annotation",
+      "type": "string"
+    },
+    "verification_status": {
+      "default": "REQUIRES_REVIEW",
+      "enum": [
+        "UNANNOTATED",
+        "MACHINE_PROPOSED",
+        "REQUIRES_REVIEW",
+        "HUMAN_VERIFIED",
+        "REJECTED",
+        "AMBIGUOUS"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "ambiguity_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ambiguity Notes"
+    },
+    "recommended_review_action": {
+      "title": "Recommended Review Action",
+      "type": "string"
+    }
+  },
+  "required": [
+    "discrepancy_id",
+    "case_id",
+    "discrepancy_type",
+    "taxonomy_label",
+    "nature",
+    "involved_document_ids",
+    "expected_relationship",
+    "explanation",
+    "recommended_review_action"
+  ],
+  "title": "DiscrepancyAnnotation",
+  "type": "object"
+}
