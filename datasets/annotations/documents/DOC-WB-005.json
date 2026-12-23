@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-WB-005",
+  "case_id": "CASE-WB-001",
+  "document_classification": "mutation_record",
+  "document_language": [
+    "bn",
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-WB-005-SUMMARY",
+      "document_id": "DOC-WB-005",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "WB-MUT-2026-00918 (15.10.2026); Animesh Ghosh to Suman Das; PENDING VERIFICATION; flags 0.120 vs 0.150 Acre mismatch",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "bn",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "WB-MUT-2026-00918 (15.10.2026); Animesh Ghosh to Suman Das; PENDING VERIFICATION; flags 0.120 vs 0.150 Acre mismatch",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-WB-005-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-WB-001",
+      "document_id": "DOC-WB-005",
+      "page_number": 1,
+      "field_id": "FLD-DOC-WB-005-SUMMARY",
+      "raw_text": "WB-MUT-2026-00918 (15.10.2026); Animesh Ghosh to Suman Das; PENDING VERIFICATION; flags 0.120 vs 0.150 Acre mismatch",
+      "source_image_checksum": "0b09bceef6e1eaf76b4c03d4fe4edcf889917f110be1a76a47f616ac2d119348",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.078857Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

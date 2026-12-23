@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-MH-002",
+  "case_id": "CASE-MH-001",
+  "document_classification": "account_extract",
+  "document_language": [
+    "mr"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date",
+    "indic_only_body_transcription"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-MH-002-SUMMARY",
+      "document_id": "DOC-MH-002",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Primarily Marathi body; Khata 5159 Raghunath Vasant Patil; 0.8200 Ha; notes 12.06.2026 sale agreement to Neha R. Deshmukh",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "mr",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Primarily Marathi body; Khata 5159 Raghunath Vasant Patil; 0.8200 Ha; notes 12.06.2026 sale agreement to Neha R. Deshmukh",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-MH-002-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-MH-001",
+      "document_id": "DOC-MH-002",
+      "page_number": 1,
+      "field_id": "FLD-DOC-MH-002-SUMMARY",
+      "raw_text": "Primarily Marathi body; Khata 5159 Raghunath Vasant Patil; 0.8200 Ha; notes 12.06.2026 sale agreement to Neha R. Deshmukh",
+      "source_image_checksum": "d2b8faf02a52766b814e72827c26fa1bc879a8c9888361507f6d652ba983d4c7",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.052775Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

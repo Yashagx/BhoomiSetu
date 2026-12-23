@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "CaseRecord": {
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "legacy_case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legacy Case Id"
+        },
+        "case_title": {
+          "title": "Case Title",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "District"
+        },
+        "locality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locality"
+        },
+        "domain": {
+          "default": "land_acquisition",
+          "title": "Domain",
+          "type": "string"
+        },
+        "synthetic_status": {
+          "default": true,
+          "title": "Synthetic Status",
+          "type": "boolean"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "document_count": {
+          "minimum": 0,
+          "title": "Document Count",
+          "type": "integer"
+        },
+        "dataset_version": {
+          "default": "1.0.0",
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "annotation_status": {
+          "default": "UNANNOTATED",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Annotation Status",
+          "type": "string"
+        },
+        "validation_status": {
+          "default": "pending",
+          "enum": [
+            "valid",
+            "warnings",
+            "errors",
+            "pending"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "review_status": {
+          "default": "pending_human_review",
+          "enum": [
+            "pending_human_review",
+            "in_review",
+            "reviewed"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "case_title",
+        "state",
+        "document_ids",
+        "document_count"
+      ],
+      "title": "CaseRecord",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "registry_version": {
+      "default": "1.0.0",
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "default": "1.0.0",
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "total_cases": {
+      "minimum": 0,
+      "title": "Total Cases",
+      "type": "integer"
+    },
+    "states_represented": {
+      "items": {
+        "type": "string"
+      },
+      "title": "States Represented",
+      "type": "array"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/CaseRecord"
+      },
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "total_cases",
+    "states_represented",
+    "cases"
+  ],
+  "title": "CaseRegistry",
+  "type": "object"
+}

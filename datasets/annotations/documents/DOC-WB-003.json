@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-WB-003",
+  "case_id": "CASE-WB-001",
+  "document_classification": "sale_deed",
+  "document_language": [
+    "bn"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date",
+    "indic_only_body_transcription"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-WB-003-SUMMARY",
+      "document_id": "DOC-WB-003",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Primarily Bengali body; Seller Animesh Ghosh to Buyer Suman Das; 12.06.2026; 0.150 Acre; NOTE: Clause 11 cites TG-* ref numbers",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "bn",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Primarily Bengali body; Seller Animesh Ghosh to Buyer Suman Das; 12.06.2026; 0.150 Acre; NOTE: Clause 11 cites TG-* ref numbers",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-WB-003-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-WB-001",
+      "document_id": "DOC-WB-003",
+      "page_number": 1,
+      "field_id": "FLD-DOC-WB-003-SUMMARY",
+      "raw_text": "Primarily Bengali body; Seller Animesh Ghosh to Buyer Suman Das; 12.06.2026; 0.150 Acre; NOTE: Clause 11 cites TG-* ref numbers",
+      "source_image_checksum": "1b89e972bdf063024be155f98590c850c4d040c007b3bb7a505e0deec0b831e5",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.075093Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

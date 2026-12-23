@@ -1,0 +1,486 @@
+{
+  "split_manifest_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "generated_at_utc": "2026-12-22T18:21:36.091406+00:00",
+  "blind_evaluation_status": "NOT_BLIND_PREVIOUSLY_INSPECTED",
+  "disclosure": "All 5 synthetic cases have been inspected during dataset discovery; therefore none constitute genuinely unseen blind test data until new cases are collected in Stage B+.",
+  "strategies": {
+    "case_level_holdout_3_2": {
+      "description": "Deterministic 3-case dev / 2-case eval partition (no within-case split).",
+      "folds": [
+        {
+          "fold_id": "HOLDOUT-01",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TG-001"
+          ],
+          "eval_case_ids": [
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005"
+          ],
+          "eval_document_ids": [
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ]
+        }
+      ]
+    },
+    "leave_one_case_out": {
+      "description": "5-fold case-level cross-validation.",
+      "folds": [
+        {
+          "fold_id": "LOCO-CASE-KA-001",
+          "train_case_ids": [
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-KA-001"
+          ],
+          "train_document_ids": [
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOCO-CASE-MH-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-TG-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-MH-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOCO-CASE-TG-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-TG-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOCO-CASE-TN-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-TN-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOCO-CASE-WB-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-TN-001"
+          ],
+          "eval_case_ids": [
+            "CASE-WB-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005"
+          ],
+          "eval_document_ids": [
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        }
+      ]
+    },
+    "leave_one_state_out": {
+      "description": "Equivalent to leave_one_case_out on v1.0.0 because each state has exactly 1 case.",
+      "equivalent_to": "leave_one_case_out",
+      "folds": [
+        {
+          "fold_id": "LOSO-CASE-KA-001",
+          "train_case_ids": [
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-KA-001"
+          ],
+          "train_document_ids": [
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOSO-CASE-MH-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-TG-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-MH-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOSO-CASE-TG-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TN-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-TG-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOSO-CASE-TN-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-WB-001"
+          ],
+          "eval_case_ids": [
+            "CASE-TN-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "eval_document_ids": [
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        },
+        {
+          "fold_id": "LOSO-CASE-WB-001",
+          "train_case_ids": [
+            "CASE-KA-001",
+            "CASE-MH-001",
+            "CASE-TG-001",
+            "CASE-TN-001"
+          ],
+          "eval_case_ids": [
+            "CASE-WB-001"
+          ],
+          "train_document_ids": [
+            "DOC-KA-001",
+            "DOC-KA-002",
+            "DOC-KA-003",
+            "DOC-KA-004",
+            "DOC-KA-005",
+            "DOC-MH-001",
+            "DOC-MH-002",
+            "DOC-MH-003",
+            "DOC-MH-004",
+            "DOC-MH-005",
+            "DOC-TG-001",
+            "DOC-TG-002",
+            "DOC-TG-003",
+            "DOC-TG-004",
+            "DOC-TG-005",
+            "DOC-TN-001",
+            "DOC-TN-002",
+            "DOC-TN-003",
+            "DOC-TN-004",
+            "DOC-TN-005"
+          ],
+          "eval_document_ids": [
+            "DOC-WB-001",
+            "DOC-WB-002",
+            "DOC-WB-003",
+            "DOC-WB-004",
+            "DOC-WB-005"
+          ],
+          "partition_note": "All 5 records of a case stay strictly together."
+        }
+      ]
+    }
+  }
+}

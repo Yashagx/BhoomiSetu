@@ -1,0 +1,20 @@
+{
+  "dataset_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "validated_at_utc": "2026-12-22T18:27:01.042641Z",
+  "status": "valid",
+  "total_documents": 25,
+  "verified_files": 25,
+  "missing_files": 0,
+  "hash_mismatches": 0,
+  "duplicate_document_ids": 0,
+  "duplicate_file_hashes": 0,
+  "corrupted_images": 0,
+  "invalid_references": 0,
+  "cross_split_duplicates": 0,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 0,
+  "findings": [],
+  "note": "Intentional document discrepancies (e.g., area/owner mismatches) are research evaluation cases and are never treated as technical file corruption."
+}

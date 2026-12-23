@@ -1,0 +1,68 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-TG-004",
+  "case_id": "CASE-TG-001",
+  "document_classification": "settlement_record",
+  "document_language": [
+    "te",
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date",
+    "archival_handwritten_row_legibility"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-TG-004-SUMMARY",
+      "document_id": "DOC-TG-004",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Handwritten-style archival specimen; lists Sy 57/2AA (1.3400), Sy 123 (1.1600), faint row 124 (0.20), Total 3.1000 Acres",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "te",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Handwritten-style archival specimen; lists Sy 57/2AA (1.3400), Sy 123 (1.1600), faint row 124 (0.20), Total 3.1000 Acres",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-TG-004-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-TG-001",
+      "document_id": "DOC-TG-004",
+      "page_number": 1,
+      "field_id": "FLD-DOC-TG-004-SUMMARY",
+      "raw_text": "Handwritten-style archival specimen; lists Sy 57/2AA (1.3400), Sy 123 (1.1600), faint row 124 (0.20), Total 3.1000 Acres",
+      "source_image_checksum": "f61eb0294e0f6eab823b7990439c26084ee5c42d2fbf855dead6502e67fbc0f5",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.065402Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

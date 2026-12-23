@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-MH-003",
+  "case_id": "CASE-MH-001",
+  "document_classification": "property_card",
+  "document_language": [
+    "mr",
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-MH-003-SUMMARY",
+      "document_id": "DOC-MH-003",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Area 1,020.00 sq.m. vs Sale Deed 1,120.00 sq.m. (100 sq.m. discrepancy); NOTE: contains cross-state ref typo TN-SD-2026-00481 / TN-MUT-2026-00918",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "mr",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Area 1,020.00 sq.m. vs Sale Deed 1,120.00 sq.m. (100 sq.m. discrepancy); NOTE: contains cross-state ref typo TN-SD-2026-00481 / TN-MUT-2026-00918",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-MH-003-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-MH-001",
+      "document_id": "DOC-MH-003",
+      "page_number": 1,
+      "field_id": "FLD-DOC-MH-003-SUMMARY",
+      "raw_text": "Area 1,020.00 sq.m. vs Sale Deed 1,120.00 sq.m. (100 sq.m. discrepancy); NOTE: contains cross-state ref typo TN-SD-2026-00481 / TN-MUT-2026-00918",
+      "source_image_checksum": "472def97dd751166cb0ecc0253f4d4f67350f193e272f2921c0e2e6964e1205d",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.054524Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

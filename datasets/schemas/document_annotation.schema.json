@@ -1,0 +1,495 @@
+{
+  "$defs": {
+    "EvidenceReference": {
+      "properties": {
+        "evidence_id": {
+          "maxLength": 128,
+          "minLength": 3,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "default": "1.0.0",
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "field_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Id"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Text"
+        },
+        "source_image_checksum": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Source Image Checksum",
+          "type": "string"
+        },
+        "bounding_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coordinate_system": {
+          "default": "unavailable",
+          "enum": [
+            "normalized_top_left_0_1",
+            "unavailable"
+          ],
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "extraction_method": {
+          "default": "manual_or_manifest_metadata",
+          "title": "Extraction Method",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "verification_status": {
+          "default": "REQUIRES_REVIEW",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "case_id",
+        "document_id",
+        "source_image_checksum"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "FieldAnnotation": {
+      "properties": {
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "field_name": {
+          "title": "Field Name",
+          "type": "string"
+        },
+        "raw_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Value"
+        },
+        "normalized_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Value"
+        },
+        "data_type": {
+          "default": "string",
+          "enum": [
+            "string",
+            "number",
+            "date",
+            "area",
+            "identifier",
+            "list",
+            "unknown"
+          ],
+          "title": "Data Type",
+          "type": "string"
+        },
+        "original_language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Language"
+        },
+        "page_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "bounding_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Text"
+        },
+        "annotation_source": {
+          "default": "manifest_note",
+          "enum": [
+            "manifest_note",
+            "human_transcription",
+            "machine_proposed",
+            "unknown"
+          ],
+          "title": "Annotation Source",
+          "type": "string"
+        },
+        "annotation_method": {
+          "default": "manual_seed_from_manifest_unverified",
+          "title": "Annotation Method",
+          "type": "string"
+        },
+        "annotation_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation Confidence"
+        },
+        "verification_status": {
+          "default": "REQUIRES_REVIEW",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "field_id",
+        "document_id",
+        "field_name"
+      ],
+      "title": "FieldAnnotation",
+      "type": "object"
+    },
+    "NormalizedBoundingBox": {
+      "properties": {
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "NormalizedBoundingBox",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "annotation_version": {
+      "default": "1.0.0",
+      "title": "Annotation Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "default": "1.0.0",
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "document_classification": {
+      "title": "Document Classification",
+      "type": "string"
+    },
+    "document_language": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Document Language",
+      "type": "array"
+    },
+    "issuing_authority": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issuing Authority"
+    },
+    "document_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Date"
+    },
+    "document_identifiers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Document Identifiers",
+      "type": "array"
+    },
+    "parties_mentioned": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parties Mentioned",
+      "type": "array"
+    },
+    "property_summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Property Summary"
+    },
+    "referenced_documents": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Referenced Documents",
+      "type": "array"
+    },
+    "overall_status": {
+      "default": "REQUIRES_REVIEW",
+      "enum": [
+        "UNANNOTATED",
+        "MACHINE_PROPOSED",
+        "REQUIRES_REVIEW",
+        "HUMAN_VERIFIED",
+        "REJECTED",
+        "AMBIGUOUS"
+      ],
+      "title": "Overall Status",
+      "type": "string"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "uncertain_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertain Fields",
+      "type": "array"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldAnnotation"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "evidence_references": {
+      "items": {
+        "$ref": "#/$defs/EvidenceReference"
+      },
+      "title": "Evidence References",
+      "type": "array"
+    },
+    "updated_at_utc": {
+      "format": "date-time",
+      "title": "Updated At Utc",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "document_id",
+    "case_id",
+    "document_classification",
+    "document_language"
+  ],
+  "title": "DocumentAnnotation",
+  "type": "object"
+}

@@ -1,0 +1,48 @@
+{
+  "dataset_version": "1.0.0",
+  "generated_at_utc": "2026-12-22T18:21:36.419432+00:00",
+  "total_documents": 25,
+  "total_cases": 5,
+  "state_distribution": {
+    "Tamil Nadu": 5,
+    "Karnataka": 5,
+    "Maharashtra": 5,
+    "Telangana": 5,
+    "West Bengal": 5
+  },
+  "document_type_distribution": {
+    "ownership_record": 5,
+    "sale_deed": 3,
+    "survey_record": 2,
+    "mutation_record": 5,
+    "dispute_record": 1,
+    "tax_assessment_record": 1,
+    "property_register_extract": 1,
+    "account_extract": 1,
+    "property_card": 1,
+    "pattadar_passbook": 1,
+    "pahani_record": 1,
+    "settlement_record": 1,
+    "certified_land_record": 1,
+    "tax_receipt": 1
+  },
+  "language_distribution": {
+    "ta": 4,
+    "en": 22,
+    "kn": 5,
+    "mr": 5,
+    "te": 5,
+    "bn": 5
+  },
+  "script_distribution": {
+    "Tamil": 4,
+    "Latin": 22,
+    "Kannada": 5,
+    "Devanagari": 5,
+    "Telugu": 5,
+    "Bengali": 5
+  },
+  "integrity_status": "valid",
+  "verified_files": 25,
+  "thumbnails_generated": 25
+}

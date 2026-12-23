@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "CanonicalDocumentRecord": {
+      "properties": {
+        "document_id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "default": "1.0.0",
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "case_id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "original_filename": {
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "relative_path": {
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "District"
+        },
+        "taluk_or_tehsil": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taluk Or Tehsil"
+        },
+        "village": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Village"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jurisdiction"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "document_subtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Subtype"
+        },
+        "document_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Title"
+        },
+        "issuing_authority": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuing Authority"
+        },
+        "issue_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue Date"
+        },
+        "primary_language": {
+          "title": "Primary Language",
+          "type": "string"
+        },
+        "secondary_languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Secondary Languages",
+          "type": "array"
+        },
+        "script": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Script",
+          "type": "array"
+        },
+        "file_format": {
+          "title": "File Format",
+          "type": "string"
+        },
+        "mime_type": {
+          "title": "Mime Type",
+          "type": "string"
+        },
+        "file_size_bytes": {
+          "minimum": 0,
+          "title": "File Size Bytes",
+          "type": "integer"
+        },
+        "image_width": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Width"
+        },
+        "image_height": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Height"
+        },
+        "page_count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Page Count",
+          "type": "integer"
+        },
+        "checksum_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Checksum Sha256",
+          "type": "string"
+        },
+        "source_category": {
+          "default": "synthetic_approved_specimen",
+          "enum": [
+            "synthetic_approved_specimen",
+            "fixture",
+            "other"
+          ],
+          "title": "Source Category",
+          "type": "string"
+        },
+        "synthetic_status": {
+          "default": true,
+          "title": "Synthetic Status",
+          "type": "boolean"
+        },
+        "approval_status": {
+          "default": "guide_approved_synthetic",
+          "title": "Approval Status",
+          "type": "string"
+        },
+        "annotation_status": {
+          "default": "UNANNOTATED",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Annotation Status",
+          "type": "string"
+        },
+        "ground_truth_status": {
+          "default": "UNANNOTATED",
+          "enum": [
+            "UNANNOTATED",
+            "MACHINE_PROPOSED",
+            "REQUIRES_REVIEW",
+            "HUMAN_VERIFIED",
+            "REJECTED",
+            "AMBIGUOUS"
+          ],
+          "title": "Ground Truth Status",
+          "type": "string"
+        },
+        "processing_status": {
+          "default": "unprocessed_original",
+          "title": "Processing Status",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "document_id",
+        "case_id",
+        "original_filename",
+        "relative_path",
+        "state",
+        "document_type",
+        "primary_language",
+        "file_format",
+        "mime_type",
+        "file_size_bytes",
+        "checksum_sha256"
+      ],
+      "title": "CanonicalDocumentRecord",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "manifest_version": {
+      "default": "1.0.0",
+      "title": "Manifest Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "default": "1.0.0",
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "previous_manifest_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "0.1.0",
+      "title": "Previous Manifest Version"
+    },
+    "previous_manifest_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "datasets/manifests/dataset_manifest.json",
+      "title": "Previous Manifest Path"
+    },
+    "generated_at_utc": {
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "dataset_name": {
+      "title": "Dataset Name",
+      "type": "string"
+    },
+    "originals_preserved_in_place": {
+      "default": true,
+      "title": "Originals Preserved In Place",
+      "type": "boolean"
+    },
+    "total_documents": {
+      "minimum": 0,
+      "title": "Total Documents",
+      "type": "integer"
+    },
+    "total_cases": {
+      "minimum": 0,
+      "title": "Total Cases",
+      "type": "integer"
+    },
+    "states": {
+      "items": {
+        "type": "string"
+      },
+      "title": "States",
+      "type": "array"
+    },
+    "change_summary": {
+      "title": "Change Summary",
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/CanonicalDocumentRecord"
+      },
+      "title": "Documents",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_name",
+    "total_documents",
+    "total_cases",
+    "states",
+    "change_summary",
+    "documents"
+  ],
+  "title": "CanonicalDatasetManifest",
+  "type": "object"
+}

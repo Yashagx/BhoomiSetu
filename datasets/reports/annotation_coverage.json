@@ -1,0 +1,12 @@
+{
+  "dataset_version": "1.0.0",
+  "total_documents": 25,
+  "annotation_scaffold_coverage": "25 / 25 (100%)",
+  "human_verified_documents": 0,
+  "requires_review_documents": 25,
+  "candidate_discrepancies": 9,
+  "confirmed_discrepancies": 0,
+  "evidence_references_total": 25,
+  "evidence_with_verified_bounding_boxes": 0,
+  "note": "Infrastructure complete for 25/25 docs; human field-level verification remains pending."
+}

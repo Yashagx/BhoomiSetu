@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-KA-003",
+  "case_id": "CASE-KA-001",
+  "document_classification": "mutation_record",
+  "document_language": [
+    "kn",
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-KA-003-SUMMARY",
+      "document_id": "DOC-KA-003",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Application MUT-KA-2026-00918 (15.10.2026); PENDING VERIFICATION; 8.00 sq.m. extent discrepancy",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "kn",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Application MUT-KA-2026-00918 (15.10.2026); PENDING VERIFICATION; 8.00 sq.m. extent discrepancy",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-KA-003-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-KA-001",
+      "document_id": "DOC-KA-003",
+      "page_number": 1,
+      "field_id": "FLD-DOC-KA-003-SUMMARY",
+      "raw_text": "Application MUT-KA-2026-00918 (15.10.2026); PENDING VERIFICATION; 8.00 sq.m. extent discrepancy",
+      "source_image_checksum": "7f03d5c8fdbfa5f42df67319bbfa10df02b8b1a57cd7195999c6dd91613dbb2a",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.043648Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

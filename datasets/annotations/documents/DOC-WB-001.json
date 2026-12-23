@@ -1,0 +1,67 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-WB-001",
+  "case_id": "CASE-WB-001",
+  "document_classification": "ownership_record",
+  "document_language": [
+    "bn",
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-WB-001-SUMMARY",
+      "document_id": "DOC-WB-001",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Raiyat Animesh Ghosh; LR Khatian 318, LR Dag 1256, RS Dag 984; area 0.120 Acre; Bastu",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "bn",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Raiyat Animesh Ghosh; LR Khatian 318, LR Dag 1256, RS Dag 984; area 0.120 Acre; Bastu",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-WB-001-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-WB-001",
+      "document_id": "DOC-WB-001",
+      "page_number": 1,
+      "field_id": "FLD-DOC-WB-001-SUMMARY",
+      "raw_text": "Raiyat Animesh Ghosh; LR Khatian 318, LR Dag 1256, RS Dag 984; area 0.120 Acre; Bastu",
+      "source_image_checksum": "ce81e571d08817d33c6b5f5ed45067f9844bd4eab8c7b6e2fca9fb75890d9fe9",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.068920Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}

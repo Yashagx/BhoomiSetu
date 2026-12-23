@@ -1,0 +1,125 @@
+{
+  "registry_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "generated_at_utc": "2026-12-22T18:21:35.994726Z",
+  "total_cases": 5,
+  "states_represented": [
+    "Karnataka",
+    "Maharashtra",
+    "Tamil Nadu",
+    "Telangana",
+    "West Bengal"
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-TN-001",
+      "legacy_case_id": "CASE-TN-001",
+      "case_title": "Tamil Nadu Fictional Highway Land Record Set (Perungalathur)",
+      "state": "Tamil Nadu",
+      "district": "Chengalpattu",
+      "locality": "Perungalathur",
+      "domain": "land_acquisition",
+      "synthetic_status": true,
+      "document_ids": [
+        "DOC-TN-001",
+        "DOC-TN-002",
+        "DOC-TN-003",
+        "DOC-TN-004",
+        "DOC-TN-005"
+      ],
+      "document_count": 5,
+      "dataset_version": "1.0.0",
+      "annotation_status": "REQUIRES_REVIEW",
+      "validation_status": "valid",
+      "review_status": "pending_human_review"
+    },
+    {
+      "case_id": "CASE-KA-001",
+      "legacy_case_id": "CASE-KA-001",
+      "case_title": "Karnataka Fictional Highway Land Record Set (Avathi)",
+      "state": "Karnataka",
+      "district": "Bengaluru Rural",
+      "locality": "Avathi",
+      "domain": "land_acquisition",
+      "synthetic_status": true,
+      "document_ids": [
+        "DOC-KA-001",
+        "DOC-KA-002",
+        "DOC-KA-003",
+        "DOC-KA-004",
+        "DOC-KA-005"
+      ],
+      "document_count": 5,
+      "dataset_version": "1.0.0",
+      "annotation_status": "REQUIRES_REVIEW",
+      "validation_status": "valid",
+      "review_status": "pending_human_review"
+    },
+    {
+      "case_id": "CASE-MH-001",
+      "legacy_case_id": "CASE-MH-001",
+      "case_title": "Maharashtra Fictional Highway Land Record Set (Aundh)",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "locality": "Aundh",
+      "domain": "land_acquisition",
+      "synthetic_status": true,
+      "document_ids": [
+        "DOC-MH-001",
+        "DOC-MH-002",
+        "DOC-MH-003",
+        "DOC-MH-004",
+        "DOC-MH-005"
+      ],
+      "document_count": 5,
+      "dataset_version": "1.0.0",
+      "annotation_status": "REQUIRES_REVIEW",
+      "validation_status": "valid",
+      "review_status": "pending_human_review"
+    },
+    {
+      "case_id": "CASE-TG-001",
+      "legacy_case_id": "CASE-TG-001",
+      "case_title": "Telangana Fictional Highway Land Record Set (Yelgoi)",
+      "state": "Telangana",
+      "district": "Sangareddy",
+      "locality": "Yelgoi",
+      "domain": "land_acquisition",
+      "synthetic_status": true,
+      "document_ids": [
+        "DOC-TG-001",
+        "DOC-TG-002",
+        "DOC-TG-003",
+        "DOC-TG-004",
+        "DOC-TG-005"
+      ],
+      "document_count": 5,
+      "dataset_version": "1.0.0",
+      "annotation_status": "REQUIRES_REVIEW",
+      "validation_status": "valid",
+      "review_status": "pending_human_review"
+    },
+    {
+      "case_id": "CASE-WB-001",
+      "legacy_case_id": "CASE-WB-001",
+      "case_title": "West Bengal Fictional Highway Land Record Set (Bahadurpur)",
+      "state": "West Bengal",
+      "district": "Nadia",
+      "locality": "Bahadurpur",
+      "domain": "land_acquisition",
+      "synthetic_status": true,
+      "document_ids": [
+        "DOC-WB-001",
+        "DOC-WB-002",
+        "DOC-WB-003",
+        "DOC-WB-004",
+        "DOC-WB-005"
+      ],
+      "document_count": 5,
+      "dataset_version": "1.0.0",
+      "annotation_status": "REQUIRES_REVIEW",
+      "validation_status": "valid",
+      "review_status": "pending_human_review"
+    }
+  ]
+}

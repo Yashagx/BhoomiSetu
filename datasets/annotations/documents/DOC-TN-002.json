@@ -1,0 +1,66 @@
+{
+  "annotation_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "document_id": "DOC-TN-002",
+  "case_id": "CASE-TN-001",
+  "document_classification": "sale_deed",
+  "document_language": [
+    "en"
+  ],
+  "issuing_authority": null,
+  "document_date": null,
+  "document_identifiers": [],
+  "parties_mentioned": [],
+  "property_summary": null,
+  "referenced_documents": [],
+  "overall_status": "REQUIRES_REVIEW",
+  "missing_fields": [
+    "issuing_authority",
+    "issue_date",
+    "bounding_boxes"
+  ],
+  "uncertain_fields": [
+    "issuing_authority",
+    "issue_date"
+  ],
+  "fields": [
+    {
+      "field_id": "FLD-DOC-TN-002-SUMMARY",
+      "document_id": "DOC-TN-002",
+      "field_name": "manifest_observed_summary",
+      "raw_value": "Seller R. Srinivasan to Purchaser Arjun Raman; 12.06.2026; Rs. 1,80,00,000; extent 2.40 Acres",
+      "normalized_value": null,
+      "data_type": "string",
+      "original_language": "en",
+      "page_number": 1,
+      "bounding_box": null,
+      "evidence_text": "Seller R. Srinivasan to Purchaser Arjun Raman; 12.06.2026; Rs. 1,80,00,000; extent 2.40 Acres",
+      "annotation_source": "manifest_note",
+      "annotation_method": "seed_from_phase0a_manifest_unverified",
+      "annotation_confidence": null,
+      "verification_status": "REQUIRES_REVIEW",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Seeded from Phase 0A discovery notes; requires direct human verification against original PNG."
+    }
+  ],
+  "evidence_references": [
+    {
+      "evidence_id": "EV-DOC-TN-002-META-01",
+      "dataset_version": "1.0.0",
+      "case_id": "CASE-TN-001",
+      "document_id": "DOC-TN-002",
+      "page_number": 1,
+      "field_id": "FLD-DOC-TN-002-SUMMARY",
+      "raw_text": "Seller R. Srinivasan to Purchaser Arjun Raman; 12.06.2026; Rs. 1,80,00,000; extent 2.40 Acres",
+      "source_image_checksum": "92756754012b11c0954f2370e3d762e985622fa09d37583680f51ff70c951572",
+      "bounding_box": null,
+      "coordinate_system": "unavailable",
+      "extraction_method": "manifest_v0_1_0_seed_unverified",
+      "confidence": null,
+      "verification_status": "REQUIRES_REVIEW"
+    }
+  ],
+  "updated_at_utc": "2026-12-22T18:21:36.030869Z",
+  "notes": "Preliminary research scaffold only; zero fields HUMAN_VERIFIED."
+}
