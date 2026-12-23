@@ -4,10 +4,6 @@
 
 BhoomiSetu AI processes heterogeneous collections of scanned land and public records, extracts structured facts with field-level provenance, resolves entities across documents, constructs an explainable knowledge graph, detects cross-document discrepancies, and produces evidence-grounded investigation reports for authorized human review.
 
-> **Current phase** · Phase 2B VERIFIED on 23 December 2026. Phase 2C is NOT STARTED.
-> **AWS Policy:** AWS Free Plan (`$200.00` displayed, expires `18 June 2027`) · **`$120.00` cumulative project cap · `$80.00` protected reserve · `$0.00` out-of-pocket** (`AWS_EXECUTION_ENABLED=false` default)  
-> **Primary Source of Truth:** [BhoomiSetu_Comprehensive_Technical_Blueprint_10_Pages.pdf](file:///c:/Users/Win11/OneDrive/Desktop/BhoomiSetu/BhoomiSetu_Comprehensive_Technical_Blueprint_10_Pages.pdf)  
-> **Academic Milestone:** SRM Institute of Science and Technology — Review 1 (9 January 2027, Target TRL 2–3)
 
 ---
 
