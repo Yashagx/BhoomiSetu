@@ -1,0 +1,79 @@
+{
+  "dataset_version": "1.0.0",
+  "measured": false,
+  "note": "No model evaluation executed in Phase 1B. All metrics remain null until Phase 6A.",
+  "metrics": [
+    {
+      "metric_id": "ocr_cer",
+      "category": "OCR",
+      "name": "Character Error Rate (CER)",
+      "range_desc": "0.0 (best) – 1.0+",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "ocr_wer",
+      "category": "OCR",
+      "name": "Word Error Rate (WER)",
+      "range_desc": "0.0 (best) – 1.0+",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "field_em",
+      "category": "Extraction",
+      "name": "Field Exact Match",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "field_norm_em",
+      "category": "Extraction",
+      "name": "Normalized Field Match",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "entity_f1",
+      "category": "Entity",
+      "name": "Entity Matching P/R/F1",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "disc_f1",
+      "category": "Discrepancy",
+      "name": "Discrepancy Detection P/R/F1",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "cite_correct",
+      "category": "Evidence",
+      "name": "Citation Correctness",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "ev_coverage",
+      "category": "Evidence",
+      "name": "Evidence Coverage",
+      "range_desc": "0.0 – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    },
+    {
+      "metric_id": "unsupported_rate",
+      "category": "Evidence",
+      "name": "Unsupported Claim Rate",
+      "range_desc": "0.0 (best) – 1.0",
+      "status": "planned_phase_6a",
+      "measured_value": null
+    }
+  ]
+}

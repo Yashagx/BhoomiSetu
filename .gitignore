@@ -1,0 +1,74 @@
+# Environment and credentials (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secret*
+.aws/
+browser_evidence/
+browser_sandbox/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+apps/web/coverage/
+
+# Local runtime, storage, binaries, model weights & database artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.sql
+*.log
+*.exe
+*.dll
+*.gguf
+*.safetensors
+*.onnx
+*.bin
+tmp/
+temp/
+local_storage/
+.cache/
+models_cache/
+Runtime/
+Models/
+Data/
+Backups/
+ollama/
+PostgreSQL/
+tesseract/
+
+# Datasets & backup archives (preserve originals untouched; do not commit raw binary assets)
+Major Project.zip
+BS/
+*.pdf
+datasets/originals/
+datasets/processed/
+!datasets/manifests/
+!datasets/manifests/*.json
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

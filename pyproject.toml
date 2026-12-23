@@ -1,0 +1,15 @@
+[project]
+name = "bhoomisetu-ai"
+version = "0.1.0"
+description = "BhoomiSetu AI — LLM-powered multi-agent land and public-record intelligence framework (Phase 1A foundation)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "apps/api"]
+testpaths = ["tests", "apps/api/tests"]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [".venv", "node_modules", "BS", "docs"]

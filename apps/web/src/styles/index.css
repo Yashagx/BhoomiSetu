@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: #f7f9f8;
+    color: #172b3a;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+ .cases { @apply space-y-5 text-sm text-slate-600; overflow-wrap:anywhere }
+ .cases h1 {@apply text-2xl font-semibold text-navy tracking-tight}
+ .cases h2 {@apply text-base font-semibold text-navy}
+ .panel {@apply bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm min-w-0 text-sm}
+ .spread {@apply flex flex-wrap gap-3 items-center justify-between}
+ .btn {@apply inline-flex justify-center items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 bg-white text-sm font-medium text-navy hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed}
+ .btn.primary {@apply bg-teal-700 text-white hover:bg-teal-800 border-teal-700}
+ .cases label {@apply block min-w-0 text-sm text-navy font-medium}
+ .cases input:not([type=checkbox]),.cases textarea,.cases select {@apply block rounded-lg border border-slate-300 px-3 py-2 max-w-full text-sm font-normal bg-white min-h-10}
+ .cases label input:not([type=checkbox]),.cases label select,.cases textarea {@apply mt-1.5 w-full}
+ .cases input[type=checkbox] {@apply accent-teal-700}
+ .records {@apply w-full mt-3 text-left md:table-fixed}
+ .records th {@apply text-xs text-slate-500 py-3 font-semibold}
+ .records th:first-child {width:35%}
+ .records th:nth-child(3) {width:23%}
+ .records th:last-child {width:7%}
+ .records td {@apply py-4 pr-2 border-t}
+ .tag {@apply inline-flex gap-1 items-center rounded-lg px-2 py-1 bg-teal-50 text-teal-900 font-medium text-xs}
+ .facts {@apply divide-y}
+ .facts>div {@apply grid grid-cols-2 py-2 gap-2}
+ .facts dd {@apply font-medium text-navy whitespace-pre-line}
+ .problem {@apply bg-amber-50 text-amber-950 border border-amber-200 rounded-lg p-4}
+ @media (max-width:767px){
+ .records,.records tbody {@apply block}
+ .records thead {@apply hidden}
+ .records tr {@apply flex flex-wrap items-center gap-2 border rounded-xl mb-3 p-3}
+ .records td {@apply block border-none p-0 text-xs}
+ .records td:first-child {@apply w-full text-sm}
+ }
+}
+
+@layer components {
+ .tool {@apply inline-flex items-center justify-center p-2 rounded-md text-navy hover:bg-teal-100 disabled:opacity-40}
+ .cases button[aria-pressed=true] {@apply bg-teal-800 text-white}
+ .cases summary {@apply cursor-pointer font-semibold text-navy}
+ .evidence-stage {height:clamp(320px,52vh,720px);background:#1c3649;display:grid;overflow:auto;padding:6px;overscroll-behavior:contain}
+ .evidence-pane:fullscreen {overflow:auto}
+ .evidence-pane:fullscreen .evidence-stage{height:calc(100vh - 190px)}
+ .library-table td,.library-table th {@apply p-2 border-b border-slate-200 align-top}
+ .review-workspace:has(.lg\:grid-cols-2) .evidence-stage{height:clamp(320px,46vh,620px)}
+}
+main:has(.review-workspace){max-width:1600px;padding:1rem}

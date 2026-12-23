@@ -1,0 +1,1 @@
+"""Annotations contracts package."""
