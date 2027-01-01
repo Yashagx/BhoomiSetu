@@ -77,10 +77,12 @@ def test_bedrock_disabled_blocks_before_network() -> None:
 
 def test_bedrock_offline_mocked_client_and_cost_gates() -> None:
     # Unpriced invocation rejected
-    cfg_on = Settings(AWS_EXECUTION_ENABLED=True, BEDROCK_MODEL_ID="amazon.nova-micro-v1:0", MAX_CASE_COST_USD=0.05)
-    unpriced = BedrockLLMProvider(cfg_on, client=MagicMock())
-    with pytest.raises(BedrockDisabledError, match="pricing is unknown"):
+    cfg_unpriced = Settings(AWS_EXECUTION_ENABLED=True, BEDROCK_MODEL_ID="unpriced.test-model-v1:0", MAX_CASE_COST_USD=0.05)
+    unpriced = BedrockLLMProvider(cfg_unpriced, client=MagicMock())
+    with pytest.raises(BedrockDisabledError, match="not in the approved"):
         unpriced.invoke(LLMRequest(task_type="test", prompt="hello"))
+
+    cfg_on = Settings(AWS_EXECUTION_ENABLED=True, BEDROCK_MODEL_ID="amazon.nova-micro-v1:0", MAX_CASE_COST_USD=0.05)
 
     # Over-budget invocation rejected
     expensive = BedrockLLMProvider(
