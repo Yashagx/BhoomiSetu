@@ -241,6 +241,12 @@ def _route_after_critic(state: BrahmaState) -> str:
 def _route_after_gate(state: BrahmaState) -> str:
     if _check_abort(state):
         return "end"
+    return "report_generation"
+
+
+def _route_after_report(state: BrahmaState) -> str:
+    if _check_abort(state):
+        return "end"
     return "result_assembly"
 
 
@@ -280,7 +286,8 @@ def build_brahma_graph(registry: NodeHandlers):
     g.add_conditional_edges("cross_document_reasoning", _route_after_reasoning, {"temporal_reasoning": "temporal_reasoning", "end": END})
     g.add_conditional_edges("temporal_reasoning", _route_after_temporal, {"verification_critic": "verification_critic", "end": END})
     g.add_conditional_edges("verification_critic", _route_after_critic, {"evidence_completeness_gate": "evidence_completeness_gate", "end": END})
-    g.add_conditional_edges("evidence_completeness_gate", _route_after_gate, {"result_assembly": "result_assembly", "end": END})
+    g.add_conditional_edges("evidence_completeness_gate", _route_after_gate, {"report_generation": "report_generation", "end": END})
+    g.add_conditional_edges("report_generation", _route_after_report, {"result_assembly": "result_assembly", "end": END})
     g.add_edge("result_assembly", END)
 
     return g.compile()

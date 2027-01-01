@@ -51,6 +51,7 @@ const STAGE_ORDER = [
   "temporal_reasoning",
   "verification_critic",
   "evidence_completeness_gate",
+  "report_generation",
   "result_assembly",
 ];
 

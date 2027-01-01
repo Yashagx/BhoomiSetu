@@ -70,8 +70,9 @@ def test_system_status_and_capabilities(tmp_path: Path):
     assert cap.status_code == 200
     statuses = {c["id"]: c["status"] for c in cap.json()["capabilities"]}
     assert statuses["platform_foundation"] == "implemented"
-    assert statuses["llm_mock"] == "mock"
-    assert statuses["news_geo_legal"] == "deferred"
+    assert statuses["multilingual_ocr"] == "mock"
+    assert statuses["evaluation_centre"] == "implemented"
+    assert statuses["news_geospatial"] == "deferred"
 
 
 def test_cors_and_error_format(tmp_path: Path):

@@ -148,7 +148,7 @@ export function TimelinePage() {
         <div>
           <h1 className="text-2xl font-semibold text-[#102A43]">Investigation Timeline</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Interval-aware chronological evidence, date semantic roles, As-of Date view, and Phase 4C reconciliation.
+            Interval-aware chronological evidence, date semantic roles, As-of Date view, and discrepancy reconciliation.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -462,9 +462,9 @@ export function TimelinePage() {
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <h2 className="text-sm font-semibold text-[#102A43]">Phase 4C Reconciliation ({recons.length})</h2>
+            <h2 className="text-sm font-semibold text-[#102A43]">Discrepancy Reconciliation ({recons.length})</h2>
             {recons.length === 0 ? (
-              <p className="mt-2 text-xs text-slate-500">No Phase 4C findings reconciled yet.</p>
+              <p className="mt-2 text-xs text-slate-500">No discrepancy findings reconciled yet.</p>
             ) : (
               <div className="mt-2 space-y-2">
                 {recons.map((r) => (

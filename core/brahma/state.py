@@ -40,6 +40,7 @@ class BrahmaState(TypedDict, total=False):
     reasoning_run_id: str | None
     temporal_run_id: str | None
     verification_run_id: str | None
+    report_id: str | None
 
     warnings: list[str]
     errors: list[dict[str, Any]]

@@ -45,6 +45,7 @@ from core.db.models.orchestration import (
 from core.db.models.temporal import TemporalEvent
 from core.db.ocr_service import get_recommended_language, start_document_ocr
 from core.db.session import session_scope
+from core.db.report_service import generate_case_report
 from core.db.temporal_service import latest_temporal_run, run_case_temporal_analysis
 from core.db.verification_service import run_case_verification
 from knowledge.graph.contracts import csv_safe
@@ -689,6 +690,30 @@ def execute_orchestration_run(run_id: uuid.UUID, db_url: str, settings: Settings
                 "warnings": warns[:0],  # don't duplicate existing warnings
             }
 
+    def _report(state: BrahmaState) -> dict[str, Any]:
+        with session_scope(db_url) as s:
+            rep, reused = generate_case_report(s, case_id=case_id, force_new_version=False)
+            fp = compute_stage_fingerprint("report_generation", {"report_id": str(rep.id), "hash": rep.content_hash})
+            return {
+                "stage_status": "REUSED" if reused else "COMPLETED",
+                "method": "deterministic_report_14_section",
+                "cache_decision": "hit" if reused else "miss",
+                "cache_reuse_reason": "Identical report input fingerprint reused." if reused else None,
+                "input_count": int((rep.executive_summary or {}).get("findings_examined", 0)),
+                "output_count": int(len((rep.payload or {}).get("sections", []))),
+                "summary": {
+                    "report_id": str(rep.id),
+                    "report_number": rep.report_number,
+                    "version": rep.version_number,
+                    "status": rep.status,
+                    "content_hash": rep.content_hash[:16],
+                },
+                "state_patch": {
+                    "report_id": str(rep.id),
+                    "stage_fingerprints": {**state.get("stage_fingerprints", {}), "report_generation": fp},
+                },
+            }
+
     def _assemble(state: BrahmaState) -> dict[str, Any]:
         outputs = state.get("stage_outputs") or {}
         final_status = state.get("final_status") or ("PARTIAL" if state.get("failed_nodes") else ("BLOCKED" if state.get("blocked_reason") else "COMPLETED"))
@@ -703,6 +728,8 @@ def execute_orchestration_run(run_id: uuid.UUID, db_url: str, settings: Settings
             "graph_edges": int((outputs.get("knowledge_graph") or {}).get("edges", 0)),
             "discrepancies_found": int((outputs.get("cross_document_reasoning") or {}).get("findings_generated", 0)),
             "temporal_events": int((outputs.get("temporal_reasoning") or {}).get("events_reconstructed", 0)),
+            "report_id": state.get("report_id"),
+            "report_number": (outputs.get("report_generation") or {}).get("report_number"),
             "review_queue_count": int(state.get("review_queue_count") or 0),
             "reused_stages": list(state.get("reused_nodes") or []),
             "skipped_stages": list(state.get("skipped_nodes") or []),
@@ -731,6 +758,7 @@ def execute_orchestration_run(run_id: uuid.UUID, db_url: str, settings: Settings
             "temporal_reasoning": _temporal,
             "verification_critic": _critic,
             "evidence_completeness_gate": _gate,
+            "report_generation": _report,
             "result_assembly": _assemble,
         },
         control_check=_control_check,

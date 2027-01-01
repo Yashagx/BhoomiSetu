@@ -50,6 +50,7 @@ STAGE_ORDER: tuple[str, ...] = (
     "temporal_reasoning",
     "verification_critic",
     "evidence_completeness_gate",
+    "report_generation",
     "result_assembly",
 )
 
@@ -71,7 +72,8 @@ STAGE_DEPENDENCIES: dict[str, tuple[str, ...]] = {
         "temporal_reasoning",
         "verification_critic",
     ),
-    "result_assembly": ("evidence_completeness_gate",),
+    "report_generation": ("evidence_completeness_gate", "verification_critic"),
+    "result_assembly": ("report_generation",),
 }
 
 STAGE_METADATA: dict[str, dict[str, str]] = {
@@ -124,6 +126,11 @@ STAGE_METADATA: dict[str, dict[str, str]] = {
         "label": "Evidence Completeness",
         "agent_name": "BRAHMA Completeness Gate",
         "responsibility": "Deterministic orchestration check for references, partial outputs, and review queue.",
+    },
+    "report_generation": {
+        "label": "Report Generation",
+        "agent_name": "InvestigationReportAgent",
+        "responsibility": "Generates immutable 14-section evidence-grounded brief with validated citations.",
     },
     "result_assembly": {
         "label": "Investigation Results",

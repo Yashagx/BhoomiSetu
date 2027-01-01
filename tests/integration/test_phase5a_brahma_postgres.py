@@ -73,7 +73,7 @@ def test_phase5a_brahma_e2e_postgres(config) -> None:
     st = client.get(f"/api/v1/cases/{case_a}/investigation/status")
     assert st.status_code == 200
     assert st.json()["has_run"] is True
-    assert len(st.json()["stages"]) == 10
+    assert len(st.json()["stages"]) == 12
 
     tr = client.get(f"/api/v1/cases/{case_a}/investigation/runs/{run1_id}/trace")
     assert tr.status_code == 200
