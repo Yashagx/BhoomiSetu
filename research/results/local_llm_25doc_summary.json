@@ -1,0 +1,37 @@
+{
+  "model": "Qwen3-0.6B-Q4_K_M.gguf",
+  "runtime": "llama.cpp (local CPU, 1 worker, ctx=1536, t=4)",
+  "ocr_source": "precomputed_ocr_phase3a",
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)",
+  "updated_at_utc": "2027-01-01T06:12:38.939707+00:00",
+  "methods": {
+    "M2": {
+      "documents_attempted": 25,
+      "successful_calls": 25,
+      "valid_json": 0,
+      "schema_compliant": 0,
+      "truncations": 25,
+      "raw_model_candidates": 0,
+      "supported_candidates": 0,
+      "withheld_candidates": 0,
+      "total_prompt_tokens": 18815,
+      "total_completion_tokens": 5500,
+      "total_latency_ms": 592738.78,
+      "avg_latency_ms": 23709.55
+    },
+    "M3": {
+      "documents_attempted": 25,
+      "successful_calls": 25,
+      "valid_json": 1,
+      "schema_compliant": 1,
+      "truncations": 24,
+      "raw_model_candidates": 2,
+      "supported_candidates": 2,
+      "withheld_candidates": 0,
+      "total_prompt_tokens": 18865,
+      "total_completion_tokens": 6982,
+      "total_latency_ms": 468207.91,
+      "avg_latency_ms": 18728.32
+    }
+  }
+}

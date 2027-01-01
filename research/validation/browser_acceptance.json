@@ -1,0 +1,28 @@
+{
+  "execution_env": "aws_ec2_t3_small_https",
+  "routes_verified": [
+    "/",
+    "/cases",
+    "/outputs/reports",
+    "/entities",
+    "/graph",
+    "/discrepancies",
+    "/timeline",
+    "/investigation",
+    "/intelligence/verification",
+    "/research/dataset",
+    "/research/ground-truth",
+    "/research/experiments",
+    "/research/integrity",
+    "/intelligence/cloud",
+    "/system/settings"
+  ],
+  "failed_network_requests": 0,
+  "mobile_overflow_390x844": false,
+  "dashboard_counts": {
+    "total_cases": 5,
+    "active_cases": 5,
+    "documents_collected": 25
+  },
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)"
+}

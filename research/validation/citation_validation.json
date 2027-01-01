@@ -1,0 +1,10 @@
+{
+  "dataset_version": "1.0.0",
+  "execution_env": "aws_ec2_t3_small_hosted",
+  "cases_verified": 5,
+  "reports_generated": 5,
+  "sections_per_report": 14,
+  "total_citations": 70,
+  "broken_citations": 0,
+  "browser_drawer_checked": true
+}

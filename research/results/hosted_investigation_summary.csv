@@ -1,0 +1,6 @@
+state,case_alias,documents,brahma_status,extracted_fields,temporal_events,report_sections,citations,broken_citations,total_runtime_ms,execution_env
+Tamil Nadu,DEMO-TN-01,5,COMPLETED,120,16,14,15,0,76326.5,aws_ec2_t3_small_tesseract
+Karnataka,DEMO-KA-01,5,COMPLETED,76,18,14,11,0,83820.8,aws_ec2_t3_small_tesseract
+Maharashtra,DEMO-MH-01,5,COMPLETED,84,14,14,11,0,87629.1,aws_ec2_t3_small_tesseract
+Telangana,DEMO-TG-01,5,COMPLETED,89,7,14,12,0,84262.8,aws_ec2_t3_small_tesseract
+West Bengal,DEMO-WB-01,5,COMPLETED,97,9,14,21,0,74552.2,aws_ec2_t3_small_tesseract

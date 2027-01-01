@@ -1,0 +1,6 @@
+state,documents,total_runtime_ms,avg_ms_per_doc,execution_env
+Tamil Nadu,5,76326.5,15265.3,aws_ec2_t3_small_tesseract
+Karnataka,5,83820.8,16764.16,aws_ec2_t3_small_tesseract
+Maharashtra,5,87629.1,17525.82,aws_ec2_t3_small_tesseract
+Telangana,5,84262.8,16852.56,aws_ec2_t3_small_tesseract
+West Bengal,5,74552.2,14910.44,aws_ec2_t3_small_tesseract
