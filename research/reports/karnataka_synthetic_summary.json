@@ -1,0 +1,14 @@
+{
+  "state": "Karnataka",
+  "data_classification": "SYNTHETIC_REFERENCE_ONLY",
+  "documents_count": 5,
+  "ocr_route": "eng+kan",
+  "structural_coverage": {
+    "layout_blocks": 280,
+    "kv_pairs": 8,
+    "tables_detected": 5,
+    "regional_terms_matched": 46,
+    "investigator_insights": 5
+  },
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)"
+}

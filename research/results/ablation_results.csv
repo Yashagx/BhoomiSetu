@@ -1,0 +1,9 @@
+ablation_id,name,status,latency_ms,extracted_fields,entities,discrepancies,temporal_events,accuracy_status
+A1,Without Local LLM Assistance,COMPLETED,4469.09,,,,,AWAITING_REFERENCE_DATA
+A2,Without Deterministic Candidate Extraction,COMPLETED,0.79,,,,,AWAITING_REFERENCE_DATA
+A3,Without Contextual Entity Resolution,COMPLETED,22.42,,,,,AWAITING_REFERENCE_DATA
+A4,Without Graph-Derived Reasoning Context,COMPLETED,27.58,,,,,AWAITING_REFERENCE_DATA
+A5,Without Temporal Reconciliation,COMPLETED,30.01,,,,,AWAITING_REFERENCE_DATA
+A6,Without Independent Critic Verification,COMPLETED,22.29,,,,,AWAITING_REFERENCE_DATA
+A7,Without Automatic Correction Attempts,COMPLETED,34.66,,,,,AWAITING_REFERENCE_DATA
+A8,Without Processing Cache,COMPLETED,4297.35,,,,,AWAITING_REFERENCE_DATA

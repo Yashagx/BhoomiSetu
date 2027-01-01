@@ -1,0 +1,14 @@
+{
+  "dataset_version": "1.0.0",
+  "total_documents": 25,
+  "verified_sha256_matches": 25,
+  "states": [
+    "Tamil Nadu",
+    "Karnataka",
+    "Maharashtra",
+    "Telangana",
+    "West Bengal"
+  ],
+  "originals_preserved_in_place": true,
+  "ground_truth_isolated": true
+}

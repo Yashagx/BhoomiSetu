@@ -1,0 +1,14 @@
+{
+  "state": "West Bengal",
+  "data_classification": "SYNTHETIC_REFERENCE_ONLY",
+  "documents_count": 5,
+  "ocr_route": "eng+ben",
+  "structural_coverage": {
+    "layout_blocks": 259,
+    "kv_pairs": 8,
+    "tables_detected": 2,
+    "regional_terms_matched": 41,
+    "investigator_insights": 4
+  },
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)"
+}

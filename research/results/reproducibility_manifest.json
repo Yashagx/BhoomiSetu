@@ -1,0 +1,21 @@
+{
+  "dataset_version": "1.0.0",
+  "source_experiment_manifest_keys": [
+    "configuration",
+    "dataset_partition",
+    "frozen_ground_truth_releases",
+    "generated_at",
+    "genuine_reference_documents",
+    "local_llm_available",
+    "total_wall_ms"
+  ],
+  "fresh_ms": null,
+  "cached_ms": null,
+  "commands": {
+    "backend_full_suite": "pytest tests/ apps/api/tests/ -q",
+    "frontend_tests": "cd apps/web && npm run typecheck && npm test && npm run build",
+    "experiments_runner": "python scripts/run_phase6a4_experiments.py",
+    "document_intelligence_benchmark": "python scripts/run_phase6b5a_benchmark.py"
+  },
+  "local_llm_pilot_available": true
+}

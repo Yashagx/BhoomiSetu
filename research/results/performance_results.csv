@@ -1,0 +1,4 @@
+mode,latency_ms,speedup_vs_fresh,outputs_equivalent,documents,cases,environment
+m8_fresh_no_cache,4278.68,1.0,True,25,5,local_cpu_cached_ocr
+m8_warm_seed,4179.54,1.02,True,25,5,local_cpu_cached_ocr
+m8_cached,35.15,121.73,True,25,5,local_cpu_cached_ocr

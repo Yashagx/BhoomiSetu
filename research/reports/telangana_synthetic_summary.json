@@ -1,0 +1,14 @@
+{
+  "state": "Telangana",
+  "data_classification": "SYNTHETIC_REFERENCE_ONLY",
+  "documents_count": 5,
+  "ocr_route": "eng+tel",
+  "structural_coverage": {
+    "layout_blocks": 279,
+    "kv_pairs": 22,
+    "tables_detected": 4,
+    "regional_terms_matched": 33,
+    "investigator_insights": 5
+  },
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)"
+}

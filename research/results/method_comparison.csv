@@ -1,0 +1,7 @@
+method_id,name,status,execution_mode,latency_ms,cases,documents,extracted_fields,entities,relationships,discrepancies,temporal_events,critic_verifications,accuracy_status
+M1,Deterministic Rules Baseline,COMPLETED,,4289.11,,,,,,,,,AWAITING_REFERENCE_DATA
+M4,Hybrid Extraction Pipeline,COMPLETED,,2.48,,,,,,,,,AWAITING_REFERENCE_DATA
+M5,Entity-Aware Reasoning,COMPLETED,,135.62,,,,,,,,,AWAITING_REFERENCE_DATA
+M6,Graph-Informed Reasoning,COMPLETED,,19.63,,,,,,,,,AWAITING_REFERENCE_DATA
+M7,Temporal Multi-Agent Reasoning,COMPLETED,,22.72,,,,,,,,,AWAITING_REFERENCE_DATA
+M8,Complete BRAHMA Framework,COMPLETED,,36.01,,,,,,,,,AWAITING_REFERENCE_DATA

@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2027-01-01T05:44:19.482231+00:00",
+  "dataset_version": "1.0.0",
+  "reference_documents": 25,
+  "reference_cases": 5,
+  "ocr_source": "precomputed_tesseract_phase3a",
+  "ground_truth_status": "AWAITING_REFERENCE_DATA (0/25 human-verified)",
+  "fresh_vs_cached": {
+    "m8_fresh_latency_ms": 4278.68,
+    "m8_warm_seed_latency_ms": 4179.54,
+    "m8_cached_latency_ms": 35.15,
+    "speedup_factor": 121.73,
+    "outputs_equivalent": true,
+    "cache_hits": 30,
+    "cache_misses": 0,
+    "method_latency_stats": {
+      "sample_count": 6,
+      "eligible_denominator": 6,
+      "missing_count": 0,
+      "mean": 750.928,
+      "median": 29.365,
+      "min": 2.48,
+      "max": 4289.11,
+      "stdev": 1733.995
+    },
+    "ablation_latency_stats": {
+      "sample_count": 8,
+      "eligible_denominator": 8,
+      "missing_count": 0,
+      "mean": 1113.024,
+      "median": 28.795,
+      "min": 0.79,
+      "max": 4469.09,
+      "stdev": 2018.956
+    }
+  },
+  "registered_methods": 6,
+  "registered_ablations": 8,
+  "bedrock_status": "BLOCKED (account-level quota TPM=0/RPM=0; $0.00 spent)",
+  "sanitization_note": "Aggregate non-sensitive metrics only. No raw OCR text, PII, credentials, or internal IDs.",
+  "methods_summary": [
+    {
+      "method_id": "M1",
+      "status": "COMPLETED",
+      "latency_ms": 4289.11
+    },
+    {
+      "method_id": "M4",
+      "status": "COMPLETED",
+      "latency_ms": 2.48
+    },
+    {
+      "method_id": "M5",
+      "status": "COMPLETED",
+      "latency_ms": 135.62
+    },
+    {
+      "method_id": "M6",
+      "status": "COMPLETED",
+      "latency_ms": 19.63
+    },
+    {
+      "method_id": "M7",
+      "status": "COMPLETED",
+      "latency_ms": 22.72
+    },
+    {
+      "method_id": "M8",
+      "status": "COMPLETED",
+      "latency_ms": 36.01
+    }
+  ],
+  "ablations_summary": [
+    {
+      "ablation_id": "A1",
+      "status": "COMPLETED",
+      "latency_ms": 4469.09
+    },
+    {
+      "ablation_id": "A2",
+      "status": "COMPLETED",
+      "latency_ms": 0.79
+    },
+    {
+      "ablation_id": "A3",
+      "status": "COMPLETED",
+      "latency_ms": 22.42
+    },
+    {
+      "ablation_id": "A4",
+      "status": "COMPLETED",
+      "latency_ms": 27.58
+    },
+    {
+      "ablation_id": "A5",
+      "status": "COMPLETED",
+      "latency_ms": 30.01
+    },
+    {
+      "ablation_id": "A6",
+      "status": "COMPLETED",
+      "latency_ms": 22.29
+    },
+    {
+      "ablation_id": "A7",
+      "status": "COMPLETED",
+      "latency_ms": 34.66
+    },
+    {
+      "ablation_id": "A8",
+      "status": "COMPLETED",
+      "latency_ms": 4297.35
+    }
+  ]
+}
