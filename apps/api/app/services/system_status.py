@@ -1,4 +1,4 @@
-"""Service functions deriving live, truthful system status and capabilities."""
+"""Service functions deriving live, truthful system status and institutional capabilities."""
 
 from __future__ import annotations
 
@@ -16,11 +16,11 @@ from core.db.session import probe_database
 
 def check_local_storage_available(settings: Settings) -> tuple[bool, str]:
     if settings.STORAGE_PROVIDER != "local":
-        return False, "Cloud storage provider is deferred to Phase 2C."
+        return False, "Cloud object storage provider is not enabled in local mode."
     try:
         path = settings.resolved_storage_path()
         path.mkdir(parents=True, exist_ok=True)
-        return path.is_dir(), "Local sandboxed storage directory is writable."
+        return path.is_dir(), "Local evidence storage directory is writable."
     except OSError as exc:
         return False, f"Local storage error: {exc.__class__.__name__}"
 
@@ -31,11 +31,35 @@ def build_readiness(settings: Settings) -> ReadinessResponse:
         settings.DATABASE_URL,
         expected_revision=settings.EXPECTED_SCHEMA_REVISION,
     )
+    llm_status = (
+        "ready"
+        if settings.LLM_PROVIDER in {"llamacpp", "ollama"}
+        else ("mock" if settings.LLM_PROVIDER == "mock" else "disabled")
+    )
+    llm_detail = (
+        f"Local model provider configured ({settings.LLM_PROVIDER}; cloud fallback disabled)."
+        if settings.LLM_PROVIDER in {"llamacpp", "ollama"}
+        else (
+            "Deterministic local mock provider active ($0.00 cost)."
+            if settings.LLM_PROVIDER == "mock"
+            else "Configured cloud model provider disabled in local mode."
+        )
+    )
+    ocr_status = (
+        "ready"
+        if settings.OCR_PROVIDER == "tesseract"
+        else ("mock" if settings.OCR_PROVIDER == "mock" else "unavailable")
+    )
+    ocr_detail = (
+        "Local Tesseract multilingual OCR engine configured (EN/TA/KN/MR/TE/BN)."
+        if settings.OCR_PROVIDER == "tesseract"
+        else "Deterministic mock OCR provider active ($0.00 cost)."
+    )
     components = [
         ComponentReadiness(
             name="api_server",
             status="ready",
-            detail="FastAPI backend online and accepting local requests.",
+            detail="Application API online and accepting local requests.",
         ),
         ComponentReadiness(
             name="local_storage",
@@ -44,21 +68,13 @@ def build_readiness(settings: Settings) -> ReadinessResponse:
         ),
         ComponentReadiness(
             name="llm_provider",
-            status="mock" if settings.LLM_PROVIDER == "mock" else "unavailable",
-            detail=(
-                "Deterministic MockLLMProvider active ($0.00). Real Bedrock deferred to Phase 3B."
-                if settings.LLM_PROVIDER == "mock"
-                else "Configured LLM provider not implemented in Phase 1A."
-            ),
+            status=llm_status,
+            detail=llm_detail,
         ),
         ComponentReadiness(
             name="ocr_provider",
-            status="mock" if settings.OCR_PROVIDER == "mock" else "unavailable",
-            detail=(
-                "Deterministic MockOCRProvider active ($0.00). Multilingual OCR benchmark planned Phase 3A."
-                if settings.OCR_PROVIDER == "mock"
-                else "Configured OCR provider not implemented in Phase 1A."
-            ),
+            status=ocr_status,
+            detail=ocr_detail,
         ),
         ComponentReadiness(
             name="database",
@@ -69,9 +85,9 @@ def build_readiness(settings: Settings) -> ReadinessResponse:
             name="aws_execution",
             status="disabled" if not settings.AWS_EXECUTION_ENABLED else "unavailable",
             detail=(
-                "AWS execution disabled by default (AWS_EXECUTION_ENABLED=false; $0.00 spend)."
+                "Cloud execution disabled by policy (local execution only; $0.00 spend)."
                 if not settings.AWS_EXECUTION_ENABLED
-                else "Cloud integrations not implemented in Phase 1A."
+                else "Cloud execution policy active."
             ),
         ),
     ]
@@ -112,110 +128,117 @@ def build_capabilities(settings: Settings) -> CapabilitiesResponse:
     return CapabilitiesResponse(
         application=settings.APP_NAME,
         version=settings.APP_VERSION,
-        phase="2A",
+        phase="local-institutional",
         capabilities=[
             CapabilityItem(
                 id="platform_foundation",
-                label="API, Configuration & Provider Contracts",
+                label="API Foundation & Configuration",
                 status="implemented",
-                phase="1A",
-                description="FastAPI REST foundation, typed settings, request IDs, CORS, and provider interfaces.",
-            ),
-            CapabilityItem(
-                id="local_storage",
-                label="Sandboxed Local File Storage",
-                status="implemented",
-                phase="1A",
-                description="Path-traversal-safe local storage adapter with SHA-256 checksums.",
-            ),
-            CapabilityItem(
-                id="llm_mock",
-                label="Deterministic Mock LLM Provider",
-                status="mock",
-                phase="1A",
-                description="Placeholder provider for local testing at $0.00 cost; no real model invoked.",
-            ),
-            CapabilityItem(
-                id="ocr_mock",
-                label="Deterministic Mock OCR Provider",
-                status="mock",
-                phase="1A",
-                description="Placeholder provider for local testing at $0.00 cost; no real OCR executed.",
-            ),
-            CapabilityItem(
-                id="dataset_ground_truth",
-                label="Ground-Truth Annotations",
-                status="planned",
-                phase="1B",
-                description="Isolated evaluation labels for the 25 approved synthetic records.",
+                phase="core",
+                description="FastAPI REST services, typed settings, request tracing, CORS, and provider contracts.",
             ),
             CapabilityItem(
                 id="database_schema",
-                label="PostgreSQL & Usage Ledger",
+                label="PostgreSQL Persistence & Safeguards",
                 status="implemented",
-                phase="1C",
-                description="26 normalized SQLAlchemy models, Alembic migrations, restricted roles, and atomic aws_usage_ledger.",
+                phase="core",
+                description="Normalized SQLAlchemy models, Alembic migrations, restricted roles, and usage ledger.",
             ),
             CapabilityItem(
                 id="case_management",
-                label="Cases & Document Upload",
+                label="Investigation & Document Management",
                 status="implemented",
-                phase="2A",
-                description="Case CRUD, file upload validation, and SHA-256 deduplication.",
-            ),
-            CapabilityItem(
-                id="s3_storage",
-                label="Private Amazon S3 Adapter",
-                status="planned",
-                phase="2C",
-                description="Encrypted private object storage behind StorageProvider.",
+                phase="core",
+                description="Case CRUD, batch ingestion, SHA-256 deduplication, versioning, and local evidence storage.",
             ),
             CapabilityItem(
                 id="multilingual_ocr",
                 label="Multilingual OCR Pipeline",
-                status="planned",
-                phase="3A",
-                description="Tesseract/PaddleOCR/Indic benchmark + selective English Textract fallback.",
+                status="implemented" if settings.OCR_PROVIDER == "tesseract" else "mock",
+                phase="intelligence",
+                description="Local Tesseract OCR supporting English, Tamil, Kannada, Marathi, Telugu, and Bengali.",
             ),
             CapabilityItem(
-                id="bedrock_router",
-                label="Amazon Bedrock & CostGuard",
-                status="planned",
-                phase="3B",
-                description="Token-capped Bedrock integration with pre-flight $110 suspension gate.",
+                id="document_intelligence",
+                label="Document Intelligence & Hybrid Extraction",
+                status="implemented",
+                phase="intelligence",
+                description="Classification, canonical field extraction, deterministic span verification, and optional local model assistance.",
             ),
             CapabilityItem(
-                id="document_entity_graph",
-                label="Document, Entity & Knowledge Graph",
-                status="planned",
-                phase="3C–4B",
-                description="Structured extraction with provenance, entity resolution, and Cytoscape graph.",
+                id="entity_graph",
+                label="Entity Resolution & Knowledge Graph",
+                status="implemented",
+                phase="intelligence",
+                description="Cross-document entity resolution, relationship discovery, and interactive NetworkX/Cytoscape graph.",
             ),
             CapabilityItem(
                 id="discrepancy_temporal",
-                label="Discrepancy & Temporal Reasoning",
-                status="planned",
-                phase="4C–4D",
-                description="Deterministic numeric/date/ID checks paired with semantic explanations.",
+                label="Discrepancy & Timeline Analysis",
+                status="implemented",
+                phase="intelligence",
+                description="Precision-safe D01–D12 discrepancy rules, interval-aware temporal ordering, and As-of Date views.",
             ),
             CapabilityItem(
-                id="brahma_critic_reports",
-                label="BRAHMA Orchestrator, Critic & Reports",
-                status="planned",
-                phase="5A–5C",
-                description="Bounded LangGraph flow, evidence verification, and investigation briefs.",
+                id="brahma_orchestration",
+                label="BRAHMA Investigation Engine",
+                status="implemented",
+                phase="orchestration",
+                description="12-stage compiled LangGraph workflow with checkpoints, conditional routing, and cache reuse.",
             ),
             CapabilityItem(
-                id="news_geo_legal",
-                label="News, Geospatial & Legal Agents",
+                id="verification_critic",
+                label="Independent Evidence Verification",
+                status="implemented",
+                phase="verification",
+                description="Multi-dimensional V01–V10 verification, counter-evidence search, and bounded self-correction.",
+            ),
+            CapabilityItem(
+                id="investigation_reports",
+                label="Investigation Reports",
+                status="implemented",
+                phase="outputs",
+                description="Immutable 14-section case briefs with inline citations, claim lineage, and printable exports.",
+            ),
+            CapabilityItem(
+                id="ground_truth_centre",
+                label="Ground Truth & Validation Centre",
+                status="implemented",
+                phase="evaluation",
+                description="Blind manual annotation, optional assisted provenance tracking, quality audit, and immutable releases.",
+            ),
+            CapabilityItem(
+                id="evaluation_centre",
+                label="Evaluation Centre",
+                status="implemented",
+                phase="evaluation",
+                description="CER/WER, classification, extraction, entity, discrepancy, temporal, IoU, and report metrics engine.",
+            ),
+            CapabilityItem(
+                id="experiments_benchmarks",
+                label="Experiments & Benchmarks",
+                status="implemented",
+                phase="evaluation",
+                description="Comparative benchmarking (M1–M8), multi-agent ablation (A1–A8), error taxonomy, and reproducibility tracking.",
+            ),
+            CapabilityItem(
+                id="cloud_services",
+                label="Cloud Storage & Inference (Optional)",
+                status="planned",
+                phase="optional",
+                description="AWS execution remains disabled by policy in local operation.",
+            ),
+            CapabilityItem(
+                id="news_geospatial",
+                label="News & Geospatial Intelligence",
                 status="deferred",
-                phase="Stage C",
-                description="Official-source retrieval, CRS-aware maps, and versioned legal rules.",
+                phase="future",
+                description="Official-source retrieval and CRS-aware spatial overlays.",
             ),
         ],
         notes=[
-            "Operational cases require PostgreSQL. Research replay requires research mode.",
-            "Local operation requires no cloud credentials.",
-            "BhoomiSetu AI is decision support and never determines legal title, fraud, or entitlement.",
+            "Local operation requires no cloud credentials or external API calls.",
+            "Application-recorded expenditure reflects local ledger tracking only, not live cloud billing.",
+            "BhoomiSetu AI provides decision support and never determines legal title, fraud, or entitlement.",
         ],
     )

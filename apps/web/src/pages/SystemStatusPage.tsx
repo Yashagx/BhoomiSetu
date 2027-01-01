@@ -52,6 +52,13 @@ export function SystemStatusPage({ system }: SystemStatusPageProps) {
     Awaited<ReturnType<typeof apiClient.getDatasetSyncStatus>>["data"] | null
   >(null);
   const [modelsStatus, setModelsStatus] = useState<ModelsStatusResponse | null>(null);
+  const [cloudReadiness, setCloudReadiness] = useState<{
+    overall_status: string;
+    region: string;
+    credit_snapshot_status: string;
+    blockers: string[];
+    services: Array<{ service_id: string; label: string; readiness_status: string; credit_eligible: string; free_plan_compatible: string; note: string }>;
+  } | null>(null);
 
   const loadPhase1C = useCallback(async () => {
     try {
@@ -76,6 +83,17 @@ export function SystemStatusPage({ system }: SystemStatusPageProps) {
       setModelsStatus(ms);
     } catch {
       setModelsStatus(null);
+    }
+    try {
+      const cr = await fetch(`${getApiBaseUrl()}/api/v1/system/cloud-readiness`);
+      if (cr.ok) {
+        const data = await cr.json();
+        if (data && Array.isArray(data.services) && Array.isArray(data.blockers)) {
+          setCloudReadiness(data);
+        }
+      }
+    } catch {
+      setCloudReadiness(null);
     }
   }, []);
 
@@ -451,6 +469,49 @@ export function SystemStatusPage({ system }: SystemStatusPageProps) {
                     <td className="px-5 py-2.5 text-xs text-slate-600">
                       {cap.description}
                     </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {cloudReadiness && (
+        <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold text-navy">Cloud Readiness & Financial Safeguards</h2>
+              <p className="text-xs text-muted">
+                Local fail-closed assessment ({cloudReadiness.region}) · Credit snapshot: {cloudReadiness.credit_snapshot_status} · Zero cloud calls executed
+              </p>
+            </div>
+            <StatusBadge tone="off" label={cloudReadiness.overall_status} />
+          </div>
+          <div className="px-5 py-3 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 space-y-1">
+            {cloudReadiness.blockers.map((b) => (
+              <div key={b}>• {b}</div>
+            ))}
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 text-xs uppercase text-muted border-b border-slate-200">
+                <tr>
+                  <th className="px-5 py-2 font-semibold">Service</th>
+                  <th className="px-5 py-2 font-semibold">Status</th>
+                  <th className="px-5 py-2 font-semibold">Credit Eligible</th>
+                  <th className="px-5 py-2 font-semibold">Free Plan</th>
+                  <th className="px-5 py-2 font-semibold">Note</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {cloudReadiness.services.map((svc) => (
+                  <tr key={svc.service_id}>
+                    <td className="px-5 py-2 font-medium text-navy whitespace-nowrap">{svc.label}</td>
+                    <td className="px-5 py-2 text-xs font-mono text-slate-700 whitespace-nowrap">{svc.readiness_status}</td>
+                    <td className="px-5 py-2 text-xs">{svc.credit_eligible}</td>
+                    <td className="px-5 py-2 text-xs">{svc.free_plan_compatible}</td>
+                    <td className="px-5 py-2 text-xs text-slate-600">{svc.note}</td>
                   </tr>
                 ))}
               </tbody>
