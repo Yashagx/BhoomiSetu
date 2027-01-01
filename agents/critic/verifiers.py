@@ -74,6 +74,10 @@ def verify_source_existence(finding: dict[str, Any], docs_by_id: dict[str, dict[
     if cross_case:
         return _check("V01", "FAIL", f"Cross-case document reference detected: {', '.join(cross_case)}.", critical=True, refs=cross_case)
 
+    distinct_cases = {str(docs_by_id[d]["case_id"]) for d in doc_ids if docs_by_id[d].get("case_id")}
+    if len(distinct_cases) > 1:
+        return _check("V01", "FAIL", f"Finding mixes documents from multiple cases: {', '.join(sorted(distinct_cases))}.", critical=True, refs=doc_ids)
+
     cited_vers = [str(v) for v in (finding.get("source_document_version_ids") or [])]
     stale = []
     for d in doc_ids:
@@ -145,11 +149,17 @@ def verify_extraction_reliability(finding: dict[str, Any], fields_by_id: dict[st
 
 
 def verify_entity_identity(finding: dict[str, Any]) -> VerificationCheckResult:
-    """V04 — Verify parcel/person identity basis without trusting weak links."""
+    """V04 — Verify parcel/person identity basis without trusting weak links or missing metadata."""
+    rule_id = str(finding.get("rule_id") or "")
+    if rule_id in {"D08", "D11"}:
+        return _check("V04", "NOT_APPLICABLE", f"Rule {rule_id} does not depend on cross-document entity identity matching.")
     elig = str(finding.get("eligibility_status") or "")
-    ident = str(finding.get("identity_certainty") or "MODERATE").upper()
+    raw_ident = finding.get("identity_certainty")
     if elig in {"DIFFERENT_ENTITY", "DIFFERENT_JURISDICTION"}:
         return _check("V04", "FAIL", f"Records concern incompatible entities/jurisdictions ({elig}).", critical=True)
+    if not raw_ident:
+        return _check("V04", "UNKNOWN", "Identity certainty metadata absent; cannot automatically verify anchor compatibility.")
+    ident = str(raw_ident).upper()
     if ident in {"LOW", "UNCERTAIN", "UNRESOLVED"}:
         return _check("V04", "WARNING", f"Entity identity certainty is {ident}; manual anchor confirmation recommended.")
     return _check("V04", "PASS", f"Identity basis acceptable for review ({ident}).")
@@ -157,6 +167,9 @@ def verify_entity_identity(finding: dict[str, Any]) -> VerificationCheckResult:
 
 def verify_semantic_comparability(finding: dict[str, Any]) -> VerificationCheckResult:
     """V05 — Check measurement scopes, party roles, and semantic compatibility."""
+    rule_id = str(finding.get("rule_id") or "")
+    if rule_id == "D08":
+        return _check("V05", "NOT_APPLICABLE", "Missing-evidence finding (D08) does not compare two semantic values.")
     elig = str(finding.get("eligibility_status") or "")
     if elig in {"NON_COMPARABLE", "DIFFERENT_SEMANTIC_ROLE"}:
         return _check("V05", "FAIL", f"Upstream records are semantically non-comparable ({elig}).", critical=True)
@@ -167,6 +180,8 @@ def verify_semantic_comparability(finding: dict[str, Any]) -> VerificationCheckR
     roles = [str(r).lower() for r in (calc.get("roles") or []) if r]
     if "taxpayer" in roles and any(r in roles for r in ("claimed_owner", "owner", "recorded_owner")):
         return _check("V05", "WARNING", "Taxpayer reference compared against claimed owner role; legal ownership cannot be inferred.")
+    if rule_id == "D04" and not scopes:
+        return _check("V05", "UNKNOWN", "Measurement scope metadata missing for D04 comparison; cannot assume identical scope.")
     return _check("V05", "PASS", "Semantic role and attribute comparability check passed.")
 
 
@@ -237,10 +252,15 @@ def verify_numerical_units(finding: dict[str, Any]) -> tuple[VerificationCheckRe
 
 
 def verify_temporal_context(finding: dict[str, Any], temporal_events: list[dict[str, Any]]) -> VerificationCheckResult:
-    """V07 — Determine whether dated events contextualize or explain the finding."""
+    """V07 — Determine whether dated events contextualize or explain temporally applicable findings."""
+    rule_id = str(finding.get("rule_id") or "")
+    if rule_id in {"D08", "D11"}:
+        return _check("V07", "NOT_APPLICABLE", f"Rule {rule_id} is non-temporal; chronological ordering is not required.")
     doc_ids = {str(d) for d in (finding.get("source_document_ids") or [])}
     rel_events = [e for e in temporal_events if str(e.get("source_document_id") or "") in doc_ids]
     if not rel_events:
+        if rule_id == "D04":
+            return _check("V07", "NOT_APPLICABLE", "No temporal events linked; pure numerical comparison remains evaluable independently.")
         return _check("V07", "UNKNOWN", "No temporal events linked to the cited documents.")
 
     amb = [e for e in rel_events if e.get("date_precision") in {"AMBIGUOUS", "INVALID"}]
@@ -248,7 +268,7 @@ def verify_temporal_context(finding: dict[str, Any], temporal_events: list[dict[
         return _check("V07", "WARNING", f"{len(amb)} linked event(s) have ambiguous or invalid date precision.")
 
     distinct_dates = sorted({str(e["normalized_date"]) for e in rel_events if e.get("normalized_date")})
-    if len(distinct_dates) >= 2 and finding.get("rule_id") in {"D05", "D12"}:
+    if len(distinct_dates) >= 2 and rule_id in {"D05", "D12"}:
         return _check(
             "V07",
             "WARNING",
