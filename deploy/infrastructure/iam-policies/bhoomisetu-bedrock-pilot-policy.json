@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ScopedBedrockPilotInferenceApSouth1",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:Converse"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:ap-south-1::foundation-model/openai.gpt-oss-20b-1:0",
+        "arn:aws:bedrock:ap-south-1::foundation-model/amazon.nova-micro-v1:0"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "DenyMarketplaceTrainingProvisioningIAM",
+      "Effect": "Deny",
+      "Action": [
+        "aws-marketplace:*",
+        "bedrock:CreateModelCustomizationJob",
+        "bedrock:CreateProvisionedModelThroughput",
+        "iam:*",
+        "organizations:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

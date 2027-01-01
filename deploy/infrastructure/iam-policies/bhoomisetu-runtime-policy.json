@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SSMCoreManagedInstance",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:UpdateInstanceInformation",
+        "ssmmessages:*",
+        "ec2messages:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ExplicitDenyBedrockAndIAM",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:*",
+        "iam:*",
+        "organizations:*",
+        "aws-marketplace:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

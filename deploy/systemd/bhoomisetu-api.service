@@ -1,0 +1,17 @@
+[Unit]
+Description=BhoomiSetu AI FastAPI Service (Bounded Single Worker)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=bhoomisetu
+WorkingDirectory=/opt/bhoomisetu/app
+EnvironmentFile=/etc/bhoomisetu/hosted.env
+Environment=PYTHONPATH=/opt/bhoomisetu/app:/opt/bhoomisetu/app/apps/api
+ExecStart=/opt/bhoomisetu/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+MemoryMax=1200M
+
+[Install]
+WantedBy=multi-user.target

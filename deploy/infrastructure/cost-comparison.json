@@ -1,0 +1,56 @@
+{
+  "region": "ap-south-1",
+  "verified_date": "2026-12-31",
+  "currency": "USD",
+  "recommended_option": "OPTION_A_T4G_SMALL",
+  "options": [
+    {
+      "id": "OPTION_A_T4G_SMALL",
+      "name": "Single EC2 t4g.small (ARM, 2 vCPU, 2 GiB) + Nginx + PG16 + 20 GB gp3 + IPv4",
+      "ec2_monthly_usd": 8.18,
+      "ebs_gp3_20gb_monthly_usd": 1.82,
+      "public_ipv4_monthly_usd": 3.65,
+      "total_monthly_gross_usd": 13.65,
+      "total_monthly_with_free_ipv4_usd": 10.00,
+      "exposure_72h_worst_case_usd": 1.35,
+      "projected_cost_to_jun_2027_gross_usd": 76.44,
+      "remaining_after_stop_monthly_usd": 5.47,
+      "fits_20_monthly_target": true,
+      "fits_5_initial_allowance": true,
+      "fits_120_project_ceiling": true,
+      "notes": "Verify ARM64 wheels for pytesseract/Pillow/lxml/psycopg before launch. Cheapest full-stack option."
+    },
+    {
+      "id": "OPTION_A_T3_SMALL",
+      "name": "Single EC2 t3.small (x86_64, 2 vCPU, 2 GiB) + Nginx + PG16 + 20 GB gp3 + IPv4",
+      "ec2_monthly_usd": 16.35,
+      "ebs_gp3_20gb_monthly_usd": 1.82,
+      "public_ipv4_monthly_usd": 3.65,
+      "total_monthly_gross_usd": 21.82,
+      "total_monthly_with_free_ipv4_usd": 18.17,
+      "exposure_72h_worst_case_usd": 2.16,
+      "projected_cost_to_jun_2027_gross_usd": 122.19,
+      "remaining_after_stop_monthly_usd": 5.47,
+      "fits_20_monthly_target": false,
+      "fits_5_initial_allowance": true,
+      "fits_120_project_ceiling": false,
+      "notes": "Zero ARM wheel risk, but exceeds $20/mo gross target and approaches $120 ceiling if left running 24/7 until Jun 2027."
+    },
+    {
+      "id": "OPTION_C_CLOUDFRONT_EC2",
+      "name": "CloudFront HTTPS + Private EC2 t4g.small + 20 GB gp3",
+      "ec2_monthly_usd": 8.18,
+      "ebs_gp3_20gb_monthly_usd": 1.82,
+      "public_ipv4_monthly_usd": 0.0,
+      "total_monthly_gross_usd": 10.00,
+      "exposure_72h_worst_case_usd": 0.99,
+      "projected_cost_to_jun_2027_gross_usd": 56.00,
+      "remaining_after_stop_monthly_usd": 1.82,
+      "fits_20_monthly_target": true,
+      "fits_5_initial_allowance": true,
+      "fits_120_project_ceiling": true,
+      "notes": "Best managed HTTPS & zero public IPv4 cost (CloudFront free tier covers 1 TB/mo egress). Requires VPC origin setup."
+    }
+  ],
+  "shutdown_note": "Stopping EC2 halts compute billing only; EBS gp3 ($1.82/mo) and any attached Elastic IP ($3.65/mo) continue accruing until deleted/released."
+}
