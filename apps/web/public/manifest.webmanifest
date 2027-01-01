@@ -1,0 +1,17 @@
+{
+  "name": "BhoomiSetu AI",
+  "short_name": "BhoomiSetu",
+  "description": "Intelligent Land Records & Acquisition Investigation Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#102A43",
+  "icons": [
+    {
+      "src": "/bhoomisetu-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

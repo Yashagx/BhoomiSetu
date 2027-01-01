@@ -12,11 +12,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.v1.annotations import annotations_router
+from app.api.v1.auth import auth_router
 from app.api.v1.cases import cases_router, sandbox_router
 from app.api.v1.database import db_router
 from app.api.v1.datasets import dataset_router, research_router
 from app.api.v1.discrepancies import discrepancies_router
 from app.api.v1.entities import entities_router
+from app.api.v1.evaluation import evaluation_router
+from app.api.v1.experiments import experiments_router
 from app.api.v1.evidence import router as evidence_router
 from app.api.v1.graph import graph_router
 from app.api.v1.intelligence import intelligence_router
@@ -68,7 +72,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         version=cfg.APP_VERSION,
         description=(
             "BhoomiSetu AI — LLM-powered, multi-agent, domain-specialized legal and "
-            "public-record intelligence framework (Phase 1A local foundation)."
+            "public-record intelligence framework (local institutional platform)."
         ),
         lifespan=lifespan,
         docs_url="/docs",
@@ -80,6 +84,44 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         app.dependency_overrides[get_settings] = lambda: settings_override
 
     app.add_middleware(RequestContextMiddleware)
+
+    _PUBLIC_API_PATHS = {
+        "/api/v1/health",
+        "/api/v1/ready",
+        "/api/v1/system/status",
+        "/api/v1/system/capabilities",
+        "/api/v1/system/cloud-readiness",
+        "/api/v1/system/transfer-preview",
+        "/api/v1/auth/status",
+        "/api/v1/auth/login",
+        "/api/v1/auth/logout",
+    }
+
+    @app.middleware("http")
+    async def enforce_hosted_auth(request: Request, call_next):
+        path = request.url.path
+        if (
+            cfg.AUTH_ENABLED
+            and request.method != "OPTIONS"
+            and path.startswith("/api/v1/")
+            and path not in _PUBLIC_API_PATHS
+        ):
+            from app.api.v1.auth import _SESSION_COOKIE, get_auth_service
+
+            svc = get_auth_service(cfg)
+            user = svc.verify_session_token(request.cookies.get(_SESSION_COOKIE))
+            if user is None:
+                req_id = getattr(request.state, "request_id", "-")
+                return JSONResponse(
+                    status_code=401,
+                    content=ErrorResponse(
+                        error_code="AUTH_REQUIRED",
+                        message="Authentication required.",
+                        request_id=req_id,
+                    ).model_dump(mode="json"),
+                )
+            request.state.auth_user = user
+        return await call_next(request)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.allowed_origins(),
@@ -143,6 +185,10 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     app.include_router(orchestration_router)
     app.include_router(verification_router)
     app.include_router(reports_router)
+    app.include_router(annotations_router)
+    app.include_router(auth_router)
+    app.include_router(evaluation_router)
+    app.include_router(experiments_router)
     app.include_router(cases_router)
     app.include_router(sandbox_router)
     return app

@@ -26,6 +26,15 @@ class Settings(BaseSettings):
     APP_LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     FRONTEND_ORIGIN: str = "http://127.0.0.1:5173"
 
+    # Hosting vs. Intelligence Separation (Revised Phase 6B.2)
+    DEPLOYMENT_ENVIRONMENT: Literal["LOCAL", "AWS_HOSTED"] = "LOCAL"
+    INTELLIGENCE_MODE: Literal["STANDARD", "LOCAL_HYBRID", "AWS_ASSISTED", "COMPARATIVE"] = "STANDARD"
+    CLOUD_MODEL_EXECUTION: Literal["DISABLED", "CONTROLLED_PILOT", "ENABLED_WITH_POLICY"] = "DISABLED"
+    AUTH_ENABLED: bool = False
+    AUTH_SESSION_SECRET: str | None = None
+    AUTH_SESSION_TTL_HOURS: int = Field(default=12, ge=1, le=72)
+    ALLOW_PUBLIC_SIGNUP: bool = False
+
     # Mandatory AWS Financial & Execution Safety Controls
     AWS_EXECUTION_ENABLED: bool = False
     AWS_REGION: str = "ap-south-1"
