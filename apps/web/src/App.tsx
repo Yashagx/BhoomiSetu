@@ -7,11 +7,17 @@ import { CaseWorkspace } from "./pages/CaseWorkspace";
 import { CaseIntelligencePage } from "./pages/CaseIntelligencePage";
 import { DiscrepanciesPage } from "./pages/DiscrepanciesPage";
 import { DocumentIntelligencePage } from "./pages/DocumentIntelligencePage";
+import { CloudIntelligencePage } from "./pages/CloudIntelligencePage";
+import { EvaluationPage } from "./pages/EvaluationPage";
+import { ExperimentsPage } from "./pages/ExperimentsPage";
+import { LandingPage } from "./pages/LandingPage";
+import { LoginPage } from "./pages/LoginPage";
 import { EntityExplorerPage } from "./pages/EntityExplorerPage";
 import { EntityProfilePage } from "./pages/EntityProfilePage";
 import { KnowledgeGraphPage } from "./pages/KnowledgeGraphPage";
 import { OCRViewerPage } from "./pages/OCRViewerPage";
 import { ReportsPage } from "./pages/ReportsPage";
+import { ResearchAnnotationsPage } from "./pages/ResearchAnnotationsPage";
 import { TimelinePage } from "./pages/TimelinePage";
 import { VerificationPage } from "./pages/VerificationPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -34,6 +40,7 @@ export function AppRoutes() {
         <Route path="/" element={<DashboardPage system={system} />} />
         <Route path="/research/dataset" element={<DatasetExplorerPage />} />
         <Route path="/research/annotations" element={<AnnotationReviewPage />} />
+        <Route path="/research/ground-truth" element={<ResearchAnnotationsPage />} />
         <Route path="/research/integrity" element={<DatasetIntegrityPage />} />
         <Route path="/system/status" element={<SystemStatusPage system={system} />} />
         <Route path="/system/settings" element={<SettingsPage system={system} />} />
@@ -57,7 +64,7 @@ export function AppRoutes() {
           element={
             <UnavailableFeature
               title="News Intelligence"
-              phase="Stage C (Post-Review 1)"
+              phase="Planned Capability"
               summary="Retrieve relevant official notices and secondary reporting with full URL and source-class provenance."
               plannedCapabilities={[
                 "PIB, e-Gazette, state portal, and GDELT discovery",
@@ -72,7 +79,7 @@ export function AppRoutes() {
           element={
             <UnavailableFeature
               title="Geospatial Intelligence"
-              phase="Stage C (Post-Review 1)"
+              phase="Planned Capability"
               summary="CRS-aware parcel mapping, proximity calculations, and spatial context using Leaflet and GeoPandas."
               plannedCapabilities={[
                 "Coordinate reference system validation and accuracy tags",
@@ -82,23 +89,13 @@ export function AppRoutes() {
             />
           }
         />
+        <Route path="/landing" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/intelligence/cloud" element={<CloudIntelligencePage />} />
         <Route path="/intelligence/verification" element={<VerificationPage />} />
         <Route path="/outputs/reports" element={<ReportsPage />} />
-        <Route
-          path="/outputs/evaluation"
-          element={
-            <UnavailableFeature
-              title="Research Evaluation"
-              phase="Phase 6A"
-              summary="Measure extraction, entity resolution, discrepancy detection, critic faithfulness, and system efficiency."
-              plannedCapabilities={[
-                "Precision / Recall / F1 against isolated ground truth",
-                "Baseline comparisons (generic LLM vs. rules vs. BhoomiSetu)",
-                "Latency, token consumption, and cost-per-case metrics",
-              ]}
-            />
-          }
-        />
+        <Route path="/outputs/evaluation" element={<EvaluationPage />} />
+        <Route path="/research/experiments" element={<ExperimentsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppLayout>

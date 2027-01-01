@@ -130,9 +130,9 @@ describe("BhoomiSetu AI Web Foundation", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Local backend is currently unreachable")).toBeInTheDocument();
+      expect(screen.getByText("Application service is currently unreachable")).toBeInTheDocument();
     });
-    expect(screen.getByText("API Offline")).toBeInTheDocument();
+    expect(screen.getByText("System Offline")).toBeInTheDocument();
   });
 
   it("opens and closes the mobile navigation drawer", async () => {
@@ -158,7 +158,7 @@ describe("BhoomiSetu AI Web Foundation", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Development Settings")).toBeInTheDocument();
+      expect(screen.getByText("Platform Settings")).toBeInTheDocument();
     });
     expect(screen.getByText("USD 120.00")).toBeInTheDocument();
     expect(screen.getByText("USD 80.00")).toBeInTheDocument();

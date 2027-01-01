@@ -3,10 +3,12 @@ import {
   AlertTriangle,
   BarChart3,
   Clock,
+  Cloud,
   Database,
   FileCheck2,
   FileSearch,
   FileText,
+  FlaskConical,
   FolderOpen,
   Globe,
   LayoutDashboard,
@@ -22,10 +24,11 @@ import {
   X,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { NavLink } from "react-router-dom";
+import { useLocation, NavLink } from "react-router-dom";
 import { BrandMark } from "../components/BrandMark";
 import { StatusBadge } from "../components/StatusBadge";
 import type { SystemSnapshot } from "../hooks/useSystemData";
+import { formatEnvironmentLabel } from "../utils/labels";
 
 interface NavItem {
   label: string;
@@ -46,48 +49,63 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [{ label: "Dashboard", to: "/", icon: LayoutDashboard, end: true, ready: true }],
   },
   {
-    title: "RESEARCH WORKSPACE",
-    items: [
-      { label: "Dataset Explorer", to: "/research/dataset", icon: Database, ready: true },
-      { label: "Annotation Review", to: "/research/annotations", icon: FileCheck2, ready: true },
-      { label: "Dataset Integrity", to: "/research/integrity", icon: ShieldCheck, ready: true },
-    ],
-  },
-  {
     title: "INVESTIGATION",
     items: [
-      { label: "Investigations", to: "/cases", icon: FolderOpen, ready:true },
+      { label: "Investigations", to: "/cases", icon: FolderOpen, ready: true },
       { label: "BRAHMA Control", to: "/investigation", icon: Workflow, ready: true },
-      { label: "Documents", to: "/documents", icon: FileText, ready:true },
-      { label: "Entity Explorer", to: "/entities", icon: Users },
-      { label: "Knowledge Graph", to: "/graph", icon: Network },
-      { label: "Discrepancies", to: "/discrepancies", icon: AlertTriangle },
-      { label: "Timeline", to: "/timeline", icon: Clock },
+      { label: "Documents", to: "/documents", icon: FileText, ready: true },
+      { label: "Entity Explorer", to: "/entities", icon: Users, ready: true },
+      { label: "Knowledge Graph", to: "/graph", icon: Network, ready: true },
+      { label: "Discrepancies", to: "/discrepancies", icon: AlertTriangle, ready: true },
+      { label: "Timeline", to: "/timeline", icon: Clock, ready: true },
     ],
   },
   {
     title: "INTELLIGENCE",
     items: [
+      { label: "Verification & Critic", to: "/intelligence/verification", icon: ShieldCheck, ready: true },
+      { label: "Cloud Intelligence", to: "/intelligence/cloud", icon: Cloud, ready: true },
       { label: "News Intelligence", to: "/intelligence/news", icon: Globe },
       { label: "Geospatial Intelligence", to: "/intelligence/geospatial", icon: MapPin },
-      { label: "Evidence Verification", to: "/intelligence/verification", icon: ShieldCheck },
     ],
   },
   {
     title: "OUTPUTS",
     items: [
-      { label: "Investigation Reports", to: "/outputs/reports", icon: FileSearch },
-      { label: "Research Evaluation", to: "/outputs/evaluation", icon: BarChart3 },
+      { label: "Investigation Reports", to: "/outputs/reports", icon: FileSearch, ready: true },
+      { label: "Evaluation Centre", to: "/outputs/evaluation", icon: BarChart3, ready: true },
     ],
   },
   {
-    title: "SYSTEM",
+    title: "RESEARCH & VALIDATION",
+    items: [
+      { label: "Dataset Explorer", to: "/research/dataset", icon: Database, ready: true },
+      { label: "Annotation Review", to: "/research/annotations", icon: FileCheck2, ready: true },
+      { label: "Ground Truth", to: "/research/ground-truth", icon: FileCheck2, ready: true },
+      { label: "Dataset Integrity", to: "/research/integrity", icon: ShieldCheck, ready: true },
+      { label: "Experiments & Benchmarks", to: "/research/experiments", icon: FlaskConical, ready: true },
+    ],
+  },
+  {
+    title: "ADMINISTRATION",
     items: [
       { label: "System Status", to: "/system/status", icon: Activity, ready: true },
       { label: "Settings", to: "/system/settings", icon: Settings, ready: true },
     ],
   },
 ];
+
+function resolveWorkspaceLabel(pathname: string): { section: string; label: string } {
+  for (const g of NAV_GROUPS) {
+    for (const item of g.items) {
+      if (item.end ? pathname === item.to : pathname.startsWith(item.to)) {
+        return { section: g.title, label: item.label };
+      }
+    }
+  }
+  if (pathname.startsWith("/cases/")) return { section: "INVESTIGATION", label: "Investigation Workspace" };
+  return { section: "OVERVIEW", label: "Workspace" };
+}
 
 interface AppLayoutProps {
   system: SystemSnapshot;
@@ -97,9 +115,11 @@ interface AppLayoutProps {
 export function AppLayout({ system, children }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const workspace = resolveWorkspaceLabel(location.pathname);
 
   const backendOnline = Boolean(system.status && !system.error);
-  const envLabel = system.status?.environment ?? "local";
+  const envLabel = formatEnvironmentLabel(system.status?.environment);
 
   const renderNav = (compact: boolean, onNavigate?: () => void) => (
     <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
@@ -219,21 +239,23 @@ export function AppLayout({ system, children }: AppLayoutProps) {
               <BrandMark compact />
             </div>
             <div className="hidden sm:block min-w-0">
-              <div className="text-sm font-semibold text-navy truncate">BhoomiSetu AI</div>
-              <div className="text-[11px] text-muted truncate">
-                Phase 2B · Document management
+              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase truncate">
+                {workspace.section}
+              </div>
+              <div className="text-sm font-semibold text-navy truncate">
+                {workspace.label}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap justify-end">
-            <StatusBadge tone="planned" label={`Env: ${envLabel}`} />
+            <StatusBadge tone="planned" label={envLabel} />
             {system.loading ? (
-              <StatusBadge tone="off" label="Checking API..." />
+              <StatusBadge tone="off" label="Checking Status..." />
             ) : backendOnline ? (
-              <StatusBadge tone="ok" label="API Online" />
+              <StatusBadge tone="ok" label="System Online" />
             ) : (
-              <StatusBadge tone="warn" label="API Offline" />
+              <StatusBadge tone="warn" label="System Offline" />
             )}
           </div>
         </header>
@@ -244,7 +266,7 @@ export function AppLayout({ system, children }: AppLayoutProps) {
 
         <footer className="border-t border-slate-200 bg-white px-4 sm:px-6 py-3 text-[11px] text-muted flex flex-wrap justify-between gap-2">
           <span>BhoomiSetu AI — Decision-support framework (never determines legal title or fraud).</span>
-          <span>Local-first mode · AWS execution disabled by default</span>
+          <span>{envLabel} · Standard Intelligence active</span>
         </footer>
       </div>
     </div>

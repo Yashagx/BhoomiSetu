@@ -33,9 +33,19 @@ def _require_research_mode(settings: Settings) -> None:
 
 # ---------- Public Dataset Endpoints (NO ground-truth / discrepancy leakage) ----------
 
+def _dataset_unavailable(exc: Exception) -> HTTPException:
+    detail = "The reference dataset is currently unavailable. Please retry or contact your administrator."
+    if isinstance(exc, PermissionError):
+        return HTTPException(status_code=403, detail="Access to this reference dataset path is restricted.")
+    return HTTPException(status_code=503, detail=detail)
+
+
 @dataset_router.get("/summary", summary="Dataset inventory summary")
 def dataset_summary(settings: SettingsDep) -> dict[str, Any]:
-    return _repo(settings).get_summary()
+    try:
+        return _repo(settings).get_summary()
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
 
 
 @dataset_router.get("/documents", summary="List & filter dataset documents")
@@ -49,21 +59,27 @@ def dataset_documents(
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=50, ge=1, le=100),
 ) -> dict[str, Any]:
-    return _repo(settings).list_documents(
-        state=state,
-        case_id=case_id,
-        document_type=document_type,
-        language=language,
-        search=search,
-        offset=offset,
-        limit=limit,
-    )
+    try:
+        return _repo(settings).list_documents(
+            state=state,
+            case_id=case_id,
+            document_type=document_type,
+            language=language,
+            search=search,
+            offset=offset,
+            limit=limit,
+        )
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
 
 
 @dataset_router.get("/documents/{document_id}", summary="Get document metadata")
 def dataset_document_detail(document_id: str, settings: SettingsDep) -> dict[str, Any]:
     repo = _repo(settings)
-    doc = repo.get_document(document_id)
+    try:
+        doc = repo.get_document(document_id)
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
     if not doc:
         raise HTTPException(status_code=404, detail=f"Document '{document_id}' not found.")
     return repo.get_public_doc_dict(doc)
@@ -71,7 +87,10 @@ def dataset_document_detail(document_id: str, settings: SettingsDep) -> dict[str
 
 @dataset_router.get("/documents/{document_id}/preview", summary="Stream original document preview")
 def dataset_document_preview(document_id: str, settings: SettingsDep):
-    found = _repo(settings).get_preview_file(document_id)
+    try:
+        found = _repo(settings).get_preview_file(document_id)
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
     if not found:
         raise HTTPException(status_code=404, detail=f"Preview unavailable for '{document_id}'.")
     path, media_type = found
@@ -80,7 +99,10 @@ def dataset_document_preview(document_id: str, settings: SettingsDep):
 
 @dataset_router.get("/documents/{document_id}/thumbnail", summary="Stream cached document thumbnail")
 def dataset_document_thumbnail(document_id: str, settings: SettingsDep):
-    thumb = _repo(settings).get_thumbnail_file(document_id)
+    try:
+        thumb = _repo(settings).get_thumbnail_file(document_id)
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
     if not thumb:
         raise HTTPException(status_code=404, detail=f"Thumbnail unavailable for '{document_id}'.")
     return FileResponse(thumb, media_type="image/webp")
@@ -88,13 +110,19 @@ def dataset_document_thumbnail(document_id: str, settings: SettingsDep):
 
 @dataset_router.get("/cases", summary="List fictional research cases")
 def dataset_cases(settings: SettingsDep) -> dict[str, Any]:
-    reg = _repo(settings).load_registry()
+    try:
+        reg = _repo(settings).load_registry()
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
     return reg.model_dump(mode="json")
 
 
 @dataset_router.get("/cases/{case_id}", summary="Get case and its linked documents")
 def dataset_case_detail(case_id: str, settings: SettingsDep) -> dict[str, Any]:
-    found = _repo(settings).get_case(case_id)
+    try:
+        found = _repo(settings).get_case(case_id)
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
     if not found:
         raise HTTPException(status_code=404, detail=f"Case '{case_id}' not found.")
     case, docs = found
@@ -103,12 +131,18 @@ def dataset_case_detail(case_id: str, settings: SettingsDep) -> dict[str, Any]:
 
 @dataset_router.get("/integrity", summary="Get latest dataset integrity report")
 def dataset_integrity(settings: SettingsDep) -> dict[str, Any]:
-    return _repo(settings).load_cached_integrity().model_dump(mode="json")
+    try:
+        return _repo(settings).load_cached_integrity().model_dump(mode="json")
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
 
 
 @dataset_router.post("/integrity/revalidate", summary="Run non-destructive integrity validation")
 def dataset_integrity_revalidate(settings: SettingsDep) -> dict[str, Any]:
-    return _repo(settings).run_integrity_check().model_dump(mode="json")
+    try:
+        return _repo(settings).run_integrity_check().model_dump(mode="json")
+    except (FileNotFoundError, PermissionError) as exc:
+        raise _dataset_unavailable(exc) from exc
 
 
 # ---------- Research-Mode Only Endpoints (Strictly Isolated) ----------

@@ -19,7 +19,16 @@ const REQUEST_TIMEOUT_MS = 6000;
 
 export function getApiBaseUrl(): string {
   const configured = import.meta.env?.VITE_API_BASE_URL;
-  return (typeof configured === "string" && configured.trim() ? configured : DEFAULT_BASE_URL).replace(/\/+$/, "");
+  if (typeof configured === "string" && configured.trim()) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (typeof window !== "undefined") {
+    const h = window.location.hostname;
+    if (h !== "localhost" && h !== "127.0.0.1") {
+      return "";
+    }
+  }
+  return DEFAULT_BASE_URL;
 }
 
 export class ApiClientError extends Error {
@@ -42,20 +51,30 @@ export async function fetchJson<T>(
   try {
     const response = await fetch(url, {
       method: options.method ?? "GET",
+      credentials: "same-origin",
       headers: { Accept: "application/json", ...(options.headers ?? {}) },
       body: options.body,
       signal: controller.signal,
     });
     const reqId = response.headers.get("X-Request-ID");
     if (!response.ok) {
-      let message = `Backend returned HTTP ${response.status}.`;
+      let message = `Application service returned HTTP ${response.status}.`;
       let errorCode: string | undefined;
       try {
         const errBody = await response.json();
         if (errBody?.message) message = String(errBody.message);
+        else if (errBody?.detail) message = String(errBody.detail);
         if (errBody?.error_code) errorCode = String(errBody.error_code);
       } catch {
         // non-JSON error body
+      }
+      if (response.status === 401 && !errorCode) {
+        errorCode = "SESSION_EXPIRED";
+        message = "Your session has expired. Please sign in again.";
+      } else if (response.status === 403 && !errorCode) {
+        errorCode = "ACCESS_RESTRICTED";
+      } else if (response.status === 503 && !errorCode) {
+        errorCode = "SERVICE_UNAVAILABLE";
       }
       throw new ApiClientError({
         message,
@@ -70,12 +89,12 @@ export async function fetchJson<T>(
     if (err instanceof ApiClientError) throw err;
     if (err instanceof DOMException && err.name === "AbortError") {
       throw new ApiClientError({
-        message: "Request timed out while contacting the local backend.",
+        message: "Request timed out while contacting the application service.",
         errorCode: "TIMEOUT",
       });
     }
     throw new ApiClientError({
-      message: "Local backend is unreachable. Start FastAPI on port 8000 and retry.",
+      message: "The application service is currently unavailable. Please retry in a moment.",
       errorCode: "NETWORK_UNAVAILABLE",
     });
   } finally {

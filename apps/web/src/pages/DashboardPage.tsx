@@ -17,7 +17,10 @@ export function DashboardPage({ system }: DashboardPageProps) {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 flex-wrap">
-              <StatusBadge tone="planned" label="Phase 2B" />
+              <StatusBadge
+                tone="ok"
+                label={status?.environment === "production" ? "AWS Hosted" : "Local Installation"}
+              />
               <StatusBadge
                 tone={status ? "ok" : error ? "warn" : "off"}
                 label={
@@ -61,7 +64,7 @@ export function DashboardPage({ system }: DashboardPageProps) {
         >
           <div>
             <div className="font-semibold">
-              Local backend is currently unreachable
+              Application service is currently unreachable
             </div>
             <div className="text-xs mt-0.5 text-amber-800">{error.message}</div>
           </div>

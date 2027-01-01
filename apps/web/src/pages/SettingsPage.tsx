@@ -14,7 +14,7 @@ export function SettingsPage({ system }: SettingsPageProps) {
     <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="text-xl font-semibold text-navy">
-          Development Settings
+          Platform Settings
         </h1>
         <p className="text-xs text-muted mt-0.5">
           Read-only view of backend-enforced configuration and financial
@@ -41,8 +41,8 @@ export function SettingsPage({ system }: SettingsPageProps) {
         {[
           {
             label: "Configured API Base URL",
-            value: getApiBaseUrl(),
-            badge: <StatusBadge tone="planned" label="VITE_API_BASE_URL" />,
+            value: getApiBaseUrl() || "Same-origin (/api/v1)",
+            badge: <StatusBadge tone="planned" label="API Endpoint" />,
           },
           {
             label: "AWS Execution",
@@ -85,8 +85,8 @@ export function SettingsPage({ system }: SettingsPageProps) {
             label: "Active Providers",
             value: status
               ? `LLM: ${status.llm_provider} · OCR: ${status.ocr_provider} · Storage: ${status.storage_provider}`
-              : "Backend unreachable",
-            badge: <StatusBadge tone="mock" label="Local-first" />,
+              : "Service unavailable",
+            badge: <StatusBadge tone="mock" label={status?.environment === "production" ? "Hosted" : "Local"} />,
           },
         ].map((row) => (
           <div

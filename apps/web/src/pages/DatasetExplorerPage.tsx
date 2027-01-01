@@ -42,16 +42,26 @@ export function DatasetExplorerPage() {
   const [selectedType, setSelectedType] = useState<string>("");
   const [selectedLang, setSelectedLang] = useState<string>("");
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<"id" | "state" | "type">("id");
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
 
   const [activeDoc, setActiveDoc] = useState<PublicDocument | null>(null);
   const [zoom, setZoom] = useState<number>(1);
+  const [rotation, setRotation] = useState<number>(0);
   const [fitWidth, setFitWidth] = useState(true);
+  const [errorKind, setErrorKind] = useState<
+    | null
+    | "ACCESS_DENIED"
+    | "DATASET_NOT_CONFIGURED"
+    | "SERVICE_UNAVAILABLE"
+    | "UNEXPECTED_ERROR"
+  >(null);
   const previewContainerRef = useRef<HTMLDivElement | null>(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setErrorKind(null);
     try {
       const [sumRes, caseRes, docRes] = await Promise.all([
         apiClient.getDatasetSummary(),
@@ -62,9 +72,28 @@ export function DatasetExplorerPage() {
       setCases(caseRes.data.cases);
       setDocuments(docRes.data.documents);
     } catch (err) {
-      setError(
-        err instanceof ApiClientError ? err.message : "Failed to load dataset.",
-      );
+      setSummary(null);
+      setCases([]);
+      setDocuments([]);
+      if (err instanceof ApiClientError) {
+        const st = err.info.status;
+        if (st === 401 || st === 403) {
+          setErrorKind("ACCESS_DENIED");
+          setError("You do not have permission to access this reference dataset. Please sign in or contact your administrator.");
+        } else if (st === 503) {
+          setErrorKind("DATASET_NOT_CONFIGURED");
+          setError("The reference dataset is currently unavailable. Please retry or contact your administrator.");
+        } else if (err.info.errorCode === "NETWORK_UNAVAILABLE" || err.info.errorCode === "TIMEOUT") {
+          setErrorKind("SERVICE_UNAVAILABLE");
+          setError(err.message);
+        } else {
+          setErrorKind("UNEXPECTED_ERROR");
+          setError(err.message || "Unable to load reference dataset.");
+        }
+      } else {
+        setErrorKind("UNEXPECTED_ERROR");
+        setError("Unable to load reference dataset.");
+      }
     } finally {
       setLoading(false);
     }
@@ -114,6 +143,10 @@ export function DatasetExplorerPage() {
         return false;
       }
       return true;
+    }).sort((a, b) => {
+      if (sortBy === "state") return a.state.localeCompare(b.state) || a.document_id.localeCompare(b.document_id);
+      if (sortBy === "type") return a.document_type.localeCompare(b.document_type) || a.document_id.localeCompare(b.document_id);
+      return a.document_id.localeCompare(b.document_id);
     });
   }, [
     documents,
@@ -122,6 +155,7 @@ export function DatasetExplorerPage() {
     selectedType,
     selectedLang,
     search,
+    sortBy,
   ]);
 
   const activeCaseDocs = useMemo(() => {
@@ -132,6 +166,7 @@ export function DatasetExplorerPage() {
   const openDoc = (doc: PublicDocument) => {
     setActiveDoc(doc);
     setZoom(1);
+    setRotation(0);
     setFitWidth(true);
   };
 
@@ -162,14 +197,14 @@ export function DatasetExplorerPage() {
             <h1 className="text-xl font-semibold text-navy">
               Dataset Explorer
             </h1>
-            <StatusBadge tone="planned" label="Research Workspace" />
+            <StatusBadge tone="planned" label="Synthetic Reference Data" />
             {summary && (
               <StatusBadge tone="ok" label={`v${summary.dataset_version}`} />
             )}
           </div>
           <p className="text-xs text-muted mt-0.5">
-            Guide-approved synthetic specimens preserved immutable in place —
-            ground-truth labels are isolated from this explorer.
+            Browse reference land records from multiple states, document
+            categories and languages.
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -203,9 +238,27 @@ export function DatasetExplorerPage() {
       {error && (
         <div
           role="alert"
-          className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-900"
+          className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         >
-          {error}
+          <div>
+            <div className="text-xs font-semibold text-amber-900">
+              {errorKind === "ACCESS_DENIED"
+                ? "ACCESS RESTRICTED"
+                : errorKind === "DATASET_NOT_CONFIGURED"
+                  ? "DATASET UNAVAILABLE"
+                  : errorKind === "SERVICE_UNAVAILABLE"
+                    ? "SERVICE UNAVAILABLE"
+                    : "UNABLE TO LOAD DATASET"}
+            </div>
+            <div className="text-xs text-amber-900 mt-0.5">{error}</div>
+          </div>
+          <button
+            type="button"
+            onClick={() => void loadAll()}
+            className="px-3 py-1.5 text-xs font-medium rounded border border-amber-300 bg-white text-amber-900 hover:bg-amber-100 self-start sm:self-center shrink-0"
+          >
+            Retry
+          </button>
         </div>
       )}
 
@@ -233,7 +286,8 @@ export function DatasetExplorerPage() {
         </section>
       )}
 
-      {/* State Filter Pills */}
+      {/* State Filter Pills (only shown when dataset loaded cleanly) */}
+      {!error && (
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -270,12 +324,14 @@ export function DatasetExplorerPage() {
           );
         })}
       </div>
+      )}
 
       {summary?.research_mode_enabled && (
         <SandboxButton source={selectedCase} />
       )}
-      {/* Search & Secondary Filters */}
-      <div className="bg-white border border-slate-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* Search & Secondary Filters (hidden on hard load failure) */}
+      {!error && (
+      <div className="bg-white border border-slate-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <label className="relative flex items-center">
           <Search
             className="h-4 w-4 text-muted absolute left-2.5"
@@ -316,6 +372,16 @@ export function DatasetExplorerPage() {
             </option>
           ))}
         </select>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as "id" | "state" | "type")}
+          aria-label="Sort documents"
+          className="px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white"
+        >
+          <option value="id">Sort: Document ID</option>
+          <option value="state">Sort: State</option>
+          <option value="type">Sort: Category</option>
+        </select>
         <div className="flex items-center justify-between text-xs text-muted px-1">
           <span>
             Showing <strong className="text-navy">{filtered.length}</strong> of{" "}
@@ -342,6 +408,7 @@ export function DatasetExplorerPage() {
           )}
         </div>
       </div>
+      )}
 
       {/* Main Content + Optional Split Viewer */}
       <div
@@ -352,13 +419,23 @@ export function DatasetExplorerPage() {
         <div className={activeDoc ? "xl:col-span-5" : ""}>
           {loading ? (
             <div className="bg-white border border-slate-200 rounded-lg p-8 text-sm text-muted text-center">
-              Loading approved dataset records...
+              Loading approved reference records...
+            </div>
+          ) : error ? null : documents.length === 0 ? (
+            <div className="bg-white border border-dashed border-slate-300 rounded-lg p-8 text-center">
+              <FolderOpen className="h-6 w-6 text-muted mx-auto mb-2" />
+              <div className="text-sm font-medium text-navy">
+                No reference documents available
+              </div>
+              <div className="text-xs text-muted mt-1">
+                No approved documents are currently registered in this dataset.
+              </div>
             </div>
           ) : filtered.length === 0 ? (
             <div className="bg-white border border-dashed border-slate-300 rounded-lg p-8 text-center">
               <FolderOpen className="h-6 w-6 text-muted mx-auto mb-2" />
               <div className="text-sm font-medium text-navy">
-                No matching documents
+                No documents match your current filters
               </div>
               <div className="text-xs text-muted mt-1">
                 Adjust search or filter criteria.
@@ -551,9 +628,17 @@ export function DatasetExplorerPage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setRotation((r) => (r + 90) % 360)}
+                  className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50"
+                >
+                  Rotate {rotation > 0 ? `(${rotation}°)` : ""}
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     setFitWidth(false);
                     setZoom(1);
+                    setRotation(0);
                   }}
                   className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"
                 >
@@ -585,8 +670,8 @@ export function DatasetExplorerPage() {
                 alt={`${activeDoc.document_title ?? activeDoc.original_filename} preview`}
                 style={
                   fitWidth
-                    ? { width: "100%", height: "auto" }
-                    : { width: `${zoom * 100}%`, maxWidth: "none" }
+                    ? { width: "100%", height: "auto", transform: rotation ? `rotate(${rotation}deg)` : undefined }
+                    : { width: `${zoom * 100}%`, maxWidth: "none", transform: rotation ? `rotate(${rotation}deg)` : undefined }
                 }
                 className="rounded shadow-sm bg-white"
               />
