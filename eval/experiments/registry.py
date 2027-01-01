@@ -1,0 +1,185 @@
+"""Method (M1-M8) and Ablation (A1-A8) registries grounded in real BhoomiSetu components."""
+
+from __future__ import annotations
+
+from eval.experiments.contracts import AblationSpec, MethodSpec
+
+METHOD_REGISTRY: dict[str, MethodSpec] = {
+    "M1": MethodSpec(
+        method_id="M1",
+        name="Deterministic Rules Baseline",
+        family="baseline",
+        description="Rule-based extraction, regex, normalization, domain dictionaries, and direct eligible comparisons without LLM, entity resolution, graph, temporal, or critic stages.",
+        requires_llm=False,
+        enabled_components=["ocr_input", "deterministic_extraction", "direct_comparison"],
+        disabled_components=["local_llm", "entity_resolution", "knowledge_graph", "temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["extraction", "evidence_availability", "direct_comparison"],
+    ),
+    "M2": MethodSpec(
+        method_id="M2",
+        name="Generic Local LLM Baseline",
+        family="baseline",
+        description="Local Qwen3-0.6B via llama.cpp with neutral unconstrained prompt and versioned output parser. Invalid responses are preserved as failures (no silent deterministic substitution).",
+        requires_llm=True,
+        enabled_components=["ocr_input", "local_llm_generic"],
+        disabled_components=["deterministic_extraction", "schema_constrained_decoding", "entity_resolution", "knowledge_graph", "temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["json_validity", "field_availability", "citation_availability", "latency"],
+        availability_note="Requires running local llama.cpp server on port 8081.",
+    ),
+    "M3": MethodSpec(
+        method_id="M3",
+        name="Structured Local LLM Baseline",
+        family="baseline",
+        description="Same local Qwen3-0.6B model with structured extraction prompt, JSON-schema constraint, token-aware chunking, and citation requirements.",
+        requires_llm=True,
+        enabled_components=["ocr_input", "local_llm_structured", "schema_constrained_decoding"],
+        disabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["json_validity", "schema_compliance", "field_availability", "citation_availability", "latency"],
+        availability_note="Requires running local llama.cpp server on port 8081.",
+    ),
+    "M4": MethodSpec(
+        method_id="M4",
+        name="Hybrid Extraction Pipeline",
+        family="progressive",
+        description="Combines deterministic extraction with compatible stored M3 structured LLM output (where available), deterministic citation verification, deduplication, and normalization.",
+        requires_llm=False,
+        enabled_components=["ocr_input", "deterministic_extraction", "local_llm_structured_if_cached", "citation_verification", "deduplication"],
+        disabled_components=["entity_resolution", "knowledge_graph", "temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["extraction", "evidence_localization", "deduplication", "citation_verification"],
+    ),
+    "M5": MethodSpec(
+        method_id="M5",
+        name="Entity-Aware Reasoning",
+        family="progressive",
+        description="Extends M4 with EntityIntelligenceAgent alias normalization, role identification, parcel anchoring, and case-scoped identity compatibility comparisons.",
+        requires_llm=False,
+        enabled_components=["ocr_input", "deterministic_extraction", "citation_verification", "entity_resolution", "cross_document_reasoning"],
+        disabled_components=["knowledge_graph", "temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["extraction", "entity_resolution", "discrepancy_detection"],
+    ),
+    "M6": MethodSpec(
+        method_id="M6",
+        name="Graph-Informed Reasoning",
+        family="progressive",
+        description="Extends M5 with NetworkX MultiDiGraph construction and bounded neighbourhood relationship inspection supporting case-scoped reasoning.",
+        requires_llm=False,
+        enabled_components=["ocr_input", "deterministic_extraction", "citation_verification", "entity_resolution", "knowledge_graph", "cross_document_reasoning"],
+        disabled_components=["temporal_reasoning", "verification_critic", "report_generation"],
+        supported_tasks=["extraction", "entity_resolution", "relationships", "discrepancy_detection"],
+    ),
+    "M7": MethodSpec(
+        method_id="M7",
+        name="Temporal Multi-Agent Reasoning",
+        family="progressive",
+        description="Extends M6 with TemporalReasoningAgent event extraction, interval ordering, and historical finding reconciliation while preserving pre-reconciliation findings.",
+        requires_llm=False,
+        enabled_components=["ocr_input", "deterministic_extraction", "citation_verification", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "temporal_reasoning"],
+        disabled_components=["verification_critic", "report_generation"],
+        supported_tasks=["extraction", "entity_resolution", "relationships", "discrepancy_detection", "temporal_ordering"],
+    ),
+    "M8": MethodSpec(
+        method_id="M8",
+        name="Complete BRAHMA Framework",
+        family="full_framework",
+        description="Executes the complete compiled 12-stage LangGraph BRAHMA workflow including Document, Entity, Graph, Cross-Document, Temporal, Independent Critic, bounded correction, and Investigation Report generation.",
+        requires_llm=False,
+        enabled_components=[
+            "ocr_input",
+            "deterministic_extraction",
+            "citation_verification",
+            "entity_resolution",
+            "knowledge_graph",
+            "cross_document_reasoning",
+            "temporal_reasoning",
+            "verification_critic",
+            "bounded_correction",
+            "report_generation",
+            "cache",
+        ],
+        disabled_components=[],
+        supported_tasks=["extraction", "entity_resolution", "relationships", "discrepancy_detection", "temporal_ordering", "critic_verification", "report_generation"],
+    ),
+}
+
+ABLATION_REGISTRY: dict[str, AblationSpec] = {
+    "A1": AblationSpec(
+        ablation_id="A1",
+        name="Without Local LLM Assistance",
+        removed_component="local_llm",
+        description="Runs full BRAHMA pipeline strictly in deterministic mode without invoking local LLM inference.",
+        enabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "temporal_reasoning", "verification_critic", "bounded_correction", "report_generation", "cache"],
+        disabled_components=["local_llm"],
+        dependency_impacts=["LLM-only semantic candidates unavailable; deterministic fallback explicitly marked."],
+    ),
+    "A2": AblationSpec(
+        ablation_id="A2",
+        name="Without Deterministic Candidate Extraction",
+        removed_component="deterministic_extraction",
+        description="Disables rule-based regex/dictionary extraction while preserving safety and citation validation. Downstream tasks dependent on structured fields record dependency-induced unavailability.",
+        enabled_components=["citation_verification", "local_llm_structured_if_cached"],
+        disabled_components=["deterministic_extraction"],
+        dependency_impacts=["Without cached LLM outputs, entity/reasoning/temporal stages receive empty field sets and record dependency-induced unavailability."],
+    ),
+    "A3": AblationSpec(
+        ablation_id="A3",
+        name="Without Contextual Entity Resolution",
+        removed_component="entity_resolution",
+        description="Skips alias normalization and identity clustering; compares raw extracted mentions directly inside each case.",
+        enabled_components=["deterministic_extraction", "cross_document_reasoning", "temporal_reasoning", "verification_critic", "report_generation"],
+        disabled_components=["entity_resolution", "knowledge_graph"],
+        dependency_impacts=["Knowledge graph depends on resolved entities and is marked unavailable."],
+    ),
+    "A4": AblationSpec(
+        ablation_id="A4",
+        name="Without Graph-Derived Reasoning Context",
+        removed_component="knowledge_graph",
+        description="Retains entity resolution and reasoning but disables NetworkX graph context construction and neighbourhood inspection.",
+        enabled_components=["deterministic_extraction", "entity_resolution", "cross_document_reasoning", "temporal_reasoning", "verification_critic", "report_generation"],
+        disabled_components=["knowledge_graph"],
+        dependency_impacts=["Relationship path evidence unavailable for reasoning provenance."],
+    ),
+    "A5": AblationSpec(
+        ablation_id="A5",
+        name="Without Temporal Reconciliation",
+        removed_component="temporal_reasoning",
+        description="Passes raw Cross-Document Reasoning findings directly to Verification Critic without chronological reconciliation.",
+        enabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "verification_critic", "report_generation"],
+        disabled_components=["temporal_reasoning"],
+        dependency_impacts=["V07 temporal check receives no chronological context and returns UNKNOWN/NOT_APPLICABLE instead of contextualizing historical changes."],
+    ),
+    "A6": AblationSpec(
+        ablation_id="A6",
+        name="Without Independent Critic Verification",
+        removed_component="verification_critic",
+        description="Measures raw unverified findings count and latency when VerificationCriticAgent is removed (isolated research run only; never publishes to operational reports).",
+        enabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "temporal_reasoning"],
+        disabled_components=["verification_critic", "bounded_correction", "report_generation"],
+        dependency_impacts=["No counter-evidence analysis, qualification flags, or verified report publishing permitted."],
+    ),
+    "A7": AblationSpec(
+        ablation_id="A7",
+        name="Without Automatic Correction Attempts",
+        removed_component="bounded_correction",
+        description="Runs VerificationCriticAgent in detect-only mode with bounded self-correction disabled.",
+        enabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "temporal_reasoning", "verification_critic", "report_generation"],
+        disabled_components=["bounded_correction"],
+        dependency_impacts=["Objectively correctable arithmetic/unit discrepancies remain uncorrected for human review."],
+    ),
+    "A8": AblationSpec(
+        ablation_id="A8",
+        name="Without Processing Cache",
+        removed_component="cache",
+        description="Forces fresh stage recomputation on every execution to measure cache speedup while verifying semantic output equivalence.",
+        enabled_components=["deterministic_extraction", "entity_resolution", "knowledge_graph", "cross_document_reasoning", "temporal_reasoning", "verification_critic", "bounded_correction", "report_generation"],
+        disabled_components=["cache"],
+        dependency_impacts=["Higher wall-clock latency; outputs should remain semantically equivalent."],
+    ),
+}
+
+
+def get_method_spec(method_id: str) -> MethodSpec | None:
+    return METHOD_REGISTRY.get(method_id.upper())
+
+
+def get_ablation_spec(ablation_id: str) -> AblationSpec | None:
+    return ABLATION_REGISTRY.get(ablation_id.upper())
